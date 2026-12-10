@@ -19,7 +19,7 @@ updates:
       lint-and-format:
         patterns: ["eslint*", "@eslint/*", "typescript-eslint", "prettier*"]
       commits:
-        patterns: ["@commitlint/*", "husky"]
+        patterns: ["@commitlint/*", "husky", "lint-staged"]
     ignore:
       # Critical deps are pinned at the root (`resolutions`) and follow the Expo
       # SDK of apps/example-react-native (docs/versioning.md): bumped on purpose,

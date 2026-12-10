@@ -9,7 +9,7 @@ Workflow **CI** runs on every push and pull request targeting `main`:
 1. **Lint · test · typecheck** (Ubuntu) — commit messages (Commitlint over the PR's or push's commits), format, `yarn build`, lint, typecheck. This is the check the `main` ruleset requires.
 2. Then, in parallel, the example builds — **Build web (example)** (Next.js `example-react`), **Build Android (example)** (Expo prebuild + `assembleDebug`) and **Build iOS (example)** (macOS, Expo prebuild + `pod install` + simulator build), with Next.js, Gradle and CocoaPods caches.
 
-Dependabot PRs that only touch the root toolchain stop after the first job; pushes to `main`, human PRs, GitHub Actions updates and updates under `apps/` run the example builds too.
+Dependabot PRs that only touch the root toolchain stop after the first job; pushes to `main`, human PRs, GitHub Actions updates, updates under `apps/` and the grouped security updates (they change the shared `yarn.lock`) run the example builds too.
 
 ## Publish (manual)
 
