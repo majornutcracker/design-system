@@ -53,20 +53,20 @@ docs/
 
 ## Scripts
 
-| Script                           | Purpose                                        |
-| -------------------------------- | ---------------------------------------------- |
-| `yarn build`                     | Build all packages under `packages/*`          |
-| `yarn lint`                      | Lint via Turbo (tsc / `expo lint`)             |
-| `yarn typecheck`                 | Typecheck via Turbo                            |
-| `yarn format`                    | Prettier write                                 |
-| `yarn format:check`              | Prettier check (no write)                      |
-| `yarn precommit`                 | Same as Husky pre-commit (lint + format check) |
-| `yarn clean`                     | Clean package outputs                          |
-| `yarn dev:react`                 | Next example                                   |
-| `yarn dev:react-native`          | Expo Metro                                     |
-| `yarn dev:react-native:prebuild` | Generate `android/` / `ios/`                   |
-| `yarn dev:react-native:android`  | Native Android run                             |
-| `yarn dev:react-native:ios`      | Native iOS run                                 |
+| Script                           | Purpose                                                   |
+| -------------------------------- | --------------------------------------------------------- |
+| `yarn build`                     | Build all packages under `packages/*`                     |
+| `yarn lint`                      | Lint via Turbo (tsc / `expo lint`)                        |
+| `yarn typecheck`                 | Typecheck via Turbo                                       |
+| `yarn format`                    | Prettier write                                            |
+| `yarn format:check`              | Prettier check (no write)                                 |
+| `yarn precommit`                 | Same as Husky pre-commit (lint-staged + lint + typecheck) |
+| `yarn clean`                     | Clean package outputs                                     |
+| `yarn dev:react`                 | Next example                                              |
+| `yarn dev:react-native`          | Expo Metro                                                |
+| `yarn dev:react-native:prebuild` | Generate `android/` / `ios/`                              |
+| `yarn dev:react-native:android`  | Native Android run                                        |
+| `yarn dev:react-native:ios`      | Native iOS run                                            |
 
 ## Turborepo
 
@@ -98,7 +98,7 @@ Ignored paths include `node_modules`, `dist`, `build`, `.next`, `.expo`, `androi
 
 ```bash
 yarn format        # apply
-yarn format:check  # CI / pre-commit
+yarn format:check  # CI (the pre-commit hook formats staged files instead)
 ```
 
 ## Git hooks (Husky)
@@ -109,10 +109,10 @@ Hooks live in [`.husky/`](./.husky/). Installed via `"prepare": "husky"`.
 
 Runs (same as `yarn precommit`):
 
-1. `yarn lint`
-2. `yarn format:check`
+1. `yarn lint-staged` — Prettier on the staged files only; it fixes them and adds them back to the commit (config: `lint-staged` in the root `package.json`).
+2. `yarn turbo run lint typecheck` — lint and typecheck every workspace. Turbo's cache skips the ones that did not change, so only the first commit after touching a package pays for a full run.
 
-Fix failures before committing (`yarn format` if Prettier fails).
+Fix lint or type errors before committing. `yarn format:check` is not part of the hook: it only reports, and CI runs it.
 
 ### `commit-msg`
 

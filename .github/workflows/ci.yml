@@ -80,11 +80,15 @@ jobs:
     #     and the builds are the only thing that exercises it
     #   - dependabot/npm_and_yarn/apps/*, since the example apps are what these
     #     jobs compile
+    #   - dependabot/npm_and_yarn/security-* (the grouped security updates): they
+    #     bump transitive packages in the shared yarn.lock, which Metro, Gradle and
+    #     Next also load
     if: >-
       github.event_name == 'push'
       || github.actor != 'dependabot[bot]'
       || !startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
       || startsWith(github.head_ref, 'dependabot/npm_and_yarn/apps/')
+      || startsWith(github.head_ref, 'dependabot/npm_and_yarn/security-')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -128,6 +132,7 @@ jobs:
       || github.actor != 'dependabot[bot]'
       || !startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
       || startsWith(github.head_ref, 'dependabot/npm_and_yarn/apps/')
+      || startsWith(github.head_ref, 'dependabot/npm_and_yarn/security-')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -185,6 +190,7 @@ jobs:
       || github.actor != 'dependabot[bot]'
       || !startsWith(github.head_ref, 'dependabot/npm_and_yarn/')
       || startsWith(github.head_ref, 'dependabot/npm_and_yarn/apps/')
+      || startsWith(github.head_ref, 'dependabot/npm_and_yarn/security-')
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
