@@ -73,7 +73,9 @@ Also set **Publishing access** to "Require two-factor authentication and disallo
 
 ### First release
 
-npm needs a package to exist before a trusted publisher can be attached to it, so the **first version of each package is published by hand** by a maintainer, with 2FA, from the tagged `main` commit, `core` first. After that, configure the three trusted publishers and every later version goes through **Release**.
+npm needs a package to exist before a trusted publisher can be attached to it, so the **first version of each package is published by hand** by a maintainer, with 2FA, from the `main` commit being released, `core` first (`npm publish` in each package folder). After that, configure the three trusted publishers and every later version goes through **Release**.
+
+A manual publish carries no provenance: npm only generates it inside a supported CI. That is why `publishConfig` sets only `access: public`, and `release.yml` passes `--provenance` itself. `0.1.0` of all three packages was published this way on 2026-12-10.
 
 To check a published version: `npm view <package> _npmUser --prefer-online` reports `GitHub Actions` for versions published by the workflow.
 

@@ -97,3 +97,4 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, Turbo, Prettier, git hooks, 
 - [docs/publishing.md](./docs/publishing.md) — CI + manual npm publish workflows
 - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
 - [SECURITY.md](./SECURITY.md)
+- [ACCESSIBILITY.md](./ACCESSIBILITY.md) — what the components support and known limitations
