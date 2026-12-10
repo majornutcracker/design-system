@@ -70,8 +70,8 @@ Bare Expo workflow for `example-react-native`:
 
 | App                         | Stack                   | Command                                                     |
 | --------------------------- | ----------------------- | ----------------------------------------------------------- |
-| `apps/example-react`        | Next.js 15              | `yarn dev:react`                                            |
-| `apps/example-react-native` | Expo 57 + Router (bare) | `yarn dev:react-native` / `:prebuild` / `:android` / `:ios` |
+| `apps/example-react`        | Next.js 16              | `yarn dev:react`                                            |
+| `apps/example-react-native` | Expo 58 + Router (bare) | `yarn dev:react-native` / `:prebuild` / `:android` / `:ios` |
 
 Run `yarn build` first so workspace packages emit `dist/` before starting the examples.
 
