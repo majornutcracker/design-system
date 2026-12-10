@@ -16,10 +16,13 @@ repository's dev tooling and example apps do not reach your app.
 
 ## Verifying a release
 
-Versions are published only by this repository's
+Versions after `0.1.0` are published only by this repository's
 [`release.yml`](./.github/workflows/release.yml) workflow, through npm Trusted
-Publishing (OIDC). Each version carries a provenance attestation linking it to the
-commit and workflow run that built it. To check the packages in your project:
+Publishing (OIDC). Each of them carries a provenance attestation linking it to the
+commit and workflow run that built it. `0.1.0`, the first version of each package,
+was published by hand by a maintainer (npm needs the package to exist before a
+trusted publisher can be attached), so it has no attestation. To check the packages
+in your project:
 
 ```sh
 npm audit signatures
