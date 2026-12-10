@@ -17,7 +17,7 @@
     "typecheck": "turbo run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "precommit": "yarn lint && yarn format:check",
+    "precommit": "lint-staged && turbo run lint typecheck --ui=stream --output-logs=errors-only",
     "clean": "turbo run clean",
     "publish:package": "node ./scripts/publish-package.mjs",
     "prepare": "husky"
@@ -26,6 +26,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "turbo": "^2.11.14",
     "typescript": "~6.0.3"
@@ -40,5 +41,8 @@
     "@react-native/gradle-plugin": "0.88.2",
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
   }
 }
