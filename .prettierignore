@@ -1,7 +1,8 @@
 node_modules
 dist
-build
 .next
+out
+build
 .expo
 .turbo
 coverage
@@ -28,3 +29,6 @@ pnpm-lock.yaml
 # Build artifacts
 **/*.min.js
 **/*.min.css
+
+# Private notes (not in git)
+local
