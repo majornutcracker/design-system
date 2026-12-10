@@ -20,7 +20,7 @@ The repository root (`@majornutcracker/design-system`) is not versioned: it is `
 
 The private examples under `apps/` depend on `*` deliberately — they are never published, so any local version satisfies them. Published packages must keep the exact pin.
 
-> **The pin must move with `core`'s version.** If `core` goes to `0.2.0` and an adapter still asks for `0.1.0`, Yarn stops linking the workspace. Today that fails loudly (`404` — `core` is not on npm). Once `core` is published it fails **silently**: Yarn installs the released `0.1.0` under `node_modules/@majornutcracker/design-system-react/node_modules/`, and the adapter builds against a different `core` than the one in `packages/core`, with `CORE_VERSION` reporting the stale one. `scripts/publish-package.mjs` refuses to publish on this mismatch, but the place to fix it is the bump, not the publish.
+> **The pin must move with `core`'s version.** If `core` goes to `0.2.0` and an adapter still asks for `0.1.0`, Yarn stops linking the workspace, and since `core` is on npm it fails **silently**: Yarn installs the released `0.1.0` under `node_modules/@majornutcracker/design-system-react/node_modules/`, and the adapter builds against a different `core` than the one in `packages/core`, with `CORE_VERSION` reporting the stale one. `scripts/publish-package.mjs` refuses to publish on this mismatch, but the place to fix it is the bump, not the publish.
 
 ## Bumping package versions
 
@@ -116,6 +116,40 @@ Runtime versions are pinned at the workspace root via `resolutions` (and apps/ex
 **Align the monorepo to `apps/example-react-native` (Expo).** That app is the most constrained and the least tolerant of mismatched versions (`react`, `react-native`, peer tooling). Prefer bumping critical deps when Expo / React Native require it, then bring `example-react` (Next) and the packages into the same versions. Do not let the web example or packages drift ahead of the Expo stack.
 
 Bump those only when upgrading that Expo / React Native line; that is separate from package SemVer above.
+
+## Bump checklist
+
+Every file that carries a package's version, to go through on each release PR. Work out first which packages the release touches: a **`core` release** touches all three (the adapters reset to `core`'s version), an **adapter patch** touches only that adapter.
+
+### For each package in the release
+
+- [ ] `packages/<pkg>/package.json` — `"version"`.
+- [ ] `packages/<pkg>/src/version.ts` — `VERSION`, equal to `package.json`. Leave `CORE_VERSION` alone: it is a re-export from `core`.
+- [ ] `packages/<pkg>/CHANGELOG.md` — rename `## [Unreleased]` to `## [x.y.z] - YYYY-MM-DD` and add a new empty `## [Unreleased]` above it.
+- [ ] `packages/<pkg>/README.md` and `REFERENCE.md` — only if install, usage or the public API changed (see [Documentation updates](#documentation-updates-on-every-release)).
+
+### Only on a `core` release
+
+- [ ] `packages/react/package.json` and `packages/react-native/package.json` — the exact pin in `dependencies["@majornutcracker/design-system-core"]`, set to the new `core` version.
+- [ ] `packages/react/CHANGELOG.md` and `packages/react-native/CHANGELOG.md` — a `- Built on \`@majornutcracker/design-system-core\` x.y.0.` line in the new section, even when the adapter itself has no other change.
+- [ ] `SECURITY.md` — the **Supported versions** table: the new line (`x.y.x`) for all three packages. Before `1.0.0` every `core` minor is a new line; from `1.0.0` on, change it only on a major.
+- [ ] `.github/ISSUE_TEMPLATE/bug_report.yml` — the example in the `version` field's `description` and its `placeholder`.
+
+### Do not change
+
+- `apps/example-react` and `apps/example-react-native` — they depend on the packages with `*`, so any local version links. They show the versions at run time through `VERSION` and `CORE_VERSION`.
+- `yarn.lock` — it has no entries for the workspace packages; a bump leaves it unchanged.
+- Historical mentions of a published version: the older sections of each `CHANGELOG.md`, the worked examples in [branching.md](./branching.md) and in this file, and the notes on the manual `0.1.0` publish in [publishing.md](./publishing.md) and `SECURITY.md`.
+
+### Find what is left
+
+After the edits, search for the previous version, here `0.1.0` (and its line, `0.1.x`):
+
+```sh
+git grep -nE '0\.1\.(0|x)' -- ':!yarn.lock'
+```
+
+Every match left should be one of the historical mentions above. Then run the checks in the next section.
 
 ## Before publishing: verify the bump
 
