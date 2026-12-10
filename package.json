@@ -23,22 +23,22 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.2",
-    "@commitlint/config-conventional": "^21.2.2",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "husky": "^9.1.7",
-    "prettier": "^3.6.2",
-    "turbo": "^2.5.0",
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.14",
     "typescript": "~6.0.3"
   },
   "engines": {
     "node": ">=20"
   },
   "resolutions": {
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "react-native": "0.86.2",
-    "@react-native/gradle-plugin": "0.86.2",
-    "@types/react": "~19.2.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "@react-native/gradle-plugin": "0.88.2",
+    "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
   }
 }

@@ -40,7 +40,7 @@ iOS needs Xcode on the system `PATH`.
 ```
 apps/
   example-react/           # Next.js example
-  example-react-native/    # Expo 57 bare example (version source of truth for critical deps)
+  example-react-native/    # Expo 58 bare example (version source of truth for critical deps)
 packages/
   core/                    # tokens + theme
   react/                   # web components

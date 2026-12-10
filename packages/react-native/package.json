@@ -68,10 +68,10 @@
     "react-native": ">=0.73"
   },
   "devDependencies": {
-    "@types/react": "~19.2.2",
-    "react": "19.2.3",
-    "react-native": "0.86.2",
-    "tsup": "^8.4.0",
+    "@types/react": "~19.3.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "tsup": "^9.0.0",
     "typescript": "~6.0.3"
   },
   "engines": {

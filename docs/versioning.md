@@ -108,10 +108,10 @@ If `core` changes the theme/token contract, update `core`’s `REFERENCE.md` and
 
 Runtime versions are pinned at the workspace root via `resolutions` (and apps/examples):
 
-- `react` / `react-dom` — `19.2.3`
-- `react-native` — `0.86.2`
+- `react` / `react-dom` — `19.3.0`
+- `react-native` — `0.88.2`
 - `typescript` — `~6.0.3`
-- `@types/react` — `~19.2.2`
+- `@types/react` — `~19.3.0`
 
 **Align the monorepo to `apps/example-react-native` (Expo).** That app is the most constrained and the least tolerant of mismatched versions (`react`, `react-native`, peer tooling). Prefer bumping critical deps when Expo / React Native require it, then bring `example-react` (Next) and the packages into the same versions. Do not let the web example or packages drift ahead of the Expo stack.
 
