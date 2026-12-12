@@ -6,9 +6,9 @@ Only the latest published minor release of each package receives security fixes.
 
 | Package                                       | Version | Supported |
 | --------------------------------------------- | ------- | --------- |
-| `@majornutcracker/design-system-core`         | 0.1.x   | ✅        |
-| `@majornutcracker/design-system-react`        | 0.1.x   | ✅        |
-| `@majornutcracker/design-system-react-native` | 0.1.x   | ✅        |
+| `@majornutcracker/design-system-core`         | 0.2.x   | ✅        |
+| `@majornutcracker/design-system-react`        | 0.2.x   | ✅        |
+| `@majornutcracker/design-system-react-native` | 0.2.x   | ✅        |
 
 The packages have no runtime dependencies besides `@majornutcracker/design-system-core`
 (and the `react` / `react-native` peers you already install). Alerts on the
