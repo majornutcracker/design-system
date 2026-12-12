@@ -21,8 +21,8 @@ body:
     id: version
     attributes:
       label: Version
-      description: Package version(s) if applicable (e.g. 0.1.0)
-      placeholder: "0.1.0"
+      description: Package version(s) if applicable (e.g. 0.2.0)
+      placeholder: "0.2.0"
   - type: textarea
     id: description
     attributes:
