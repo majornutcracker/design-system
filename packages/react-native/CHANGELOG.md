@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
 The first complete set of components, with the look of the Majornutcracker brand.
 
 ### Added
@@ -24,6 +26,7 @@ The first complete set of components, with the look of the Majornutcracker brand
 - **Breaking:** `react-native` `>=0.76` instead of `>=0.73`, for `boxShadow`.
 - **Breaking:** `Button` takes the theme from `ThemeProvider`; the props `theme` and `textStyle` are gone.
 - **Breaking:** the tokens of `@majornutcracker/design-system-core` have new names; see its changelog.
+- Built on `@majornutcracker/design-system-core` 0.3.0.
 
 ## [0.2.0] - 2026-12-11
 

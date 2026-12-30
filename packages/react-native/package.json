@@ -1,6 +1,6 @@
 {
   "name": "@majornutcracker/design-system-react-native",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "React Native components for the Majornutcracker design system",
   "keywords": [
     "majornutcracker",
@@ -62,7 +62,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "@majornutcracker/design-system-core": "0.2.0"
+    "@majornutcracker/design-system-core": "0.3.0"
   },
   "peerDependencies": {
     "react": ">=18",

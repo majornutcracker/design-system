@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
 The first complete set of components, with the look of the Majornutcracker brand. Import `styles.css` once: the components no longer use inline styles.
 
 ### Added
@@ -25,6 +27,7 @@ The first complete set of components, with the look of the Majornutcracker brand
 - **Breaking:** the components need `@majornutcracker/design-system-react/styles.css`.
 - **Breaking:** the tokens of `@majornutcracker/design-system-core` have new names; see its changelog.
 - **Breaking:** `ThemeProvider` puts inline only the variables that `theme` overrides, and paints the background and text color of its `div`.
+- Built on `@majornutcracker/design-system-core` 0.3.0.
 
 ## [0.2.0] - 2026-12-11
 

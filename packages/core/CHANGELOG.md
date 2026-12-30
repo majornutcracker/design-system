@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-29
+
 The tokens are now the ones of the Majornutcracker brand: white, void and violet as the only accent. The names change with them, so this release breaks code that uses the previous ones.
 
 ### Added
@@ -35,7 +37,21 @@ The tokens are now the ones of the Majornutcracker brand: white, void and violet
   | `inverseSurface`, `inverseOnSurface` | `surfaceInverse`, `textInverse`            |
   | `onSuccess`, `onWarning`             | Removed: status colors are not backgrounds |
 
-- **Breaking:** `spacing` keys are multiples of 4 (`spacing[4]` is 16) instead of `xs`–`xxxl`.
+- **Breaking:** some semantic colors keep their name with another meaning. `surface` is now the quiet gray block on a white `bg`, not the white card on a gray background, and `primary` is void (white in dark mode) instead of green. For violet use `accentFill`.
+- **Breaking:** `spacing` keys are multiples of 4 instead of `none`–`xxxl`:
+
+  | Before | Now  | Value |
+  | ------ | ---- | ----- |
+  | `none` | `0`  | 0     |
+  | `xxs`  | —    | 2     |
+  | `xs`   | `1`  | 4     |
+  | `sm`   | `2`  | 8     |
+  | `md`   | `3`  | 12    |
+  | `lg`   | `4`  | 16    |
+  | `xl`   | `6`  | 24    |
+  | `xxl`  | `8`  | 32    |
+  | `xxxl` | `12` | 48    |
+
 - **Breaking:** `typography.fontSize`, `fontWeight` and `lineHeight` are replaced by `typography.text`.
 - **Breaking:** `radius.none` is gone and `radius.xl` is new.
 - **Breaking:** CSS variables use the prefix `mn` and kebab case: `--ds-color-primary` is now `--mn-primary`.
