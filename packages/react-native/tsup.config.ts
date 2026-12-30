@@ -7,5 +7,10 @@ export default defineConfig({
   clean: true,
   sourcemap: true,
   treeshake: true,
-  external: ["react", "react-native", "@majornutcracker/design-system-core"],
+  external: [
+    "react",
+    "react-native",
+    "react-native-svg",
+    "@majornutcracker/design-system-core",
+  ],
 });

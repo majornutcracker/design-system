@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+The first complete set of components, with the look of the Majornutcracker brand.
+
+### Added
+
+- `ThemeProvider`, `useTheme` and `useTextStyle`: light or dark mode, theme overrides and custom fonts.
+- Typography and actions: `Text`, `IconButton`.
+- Forms: `TextField`, `Checkbox`, `RadioGroup`, `Radio`, `Switch`.
+- Content: `Avatar`, `Badge`, `Card`, `Tag`, `List`, `ListItem`, `Accordion`, `AccordionItem`, `Tabs`, `TabList`, `Tab`, `TabPanel`.
+- Feedback: `Alert`, `ToastProvider`, `useToast`, `Dialog`, `Spinner`, `Progress`, `Skeleton`, `EmptyState`.
+- `Button`: `accent` and `danger` variants, `loading`, `startIcon`, `endIcon` and a touch target of at least 44 pt.
+- Tests of behavior and accessibility.
+
+### Changed
+
+- **Breaking:** new peer dependency `react-native-svg` `>=15`, for the icons.
+- **Breaking:** `react-native` `>=0.76` instead of `>=0.73`, for `boxShadow`.
+- **Breaking:** `Button` takes the theme from `ThemeProvider`; the props `theme` and `textStyle` are gone.
+- **Breaking:** the tokens of `@majornutcracker/design-system-core` have new names; see its changelog.
+
 ## [0.2.0] - 2026-12-11
 
 ### Changed
