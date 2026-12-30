@@ -25,7 +25,7 @@
 - [ ] PR title is a Conventional Commit (it becomes the squash commit on `main`)
 - [ ] `yarn build` succeeds (if packages changed)
 - [ ] `yarn lint` and `yarn format:check` pass
-- [ ] `yarn typecheck` passes
+- [ ] `yarn typecheck` and `yarn test` pass
 - [ ] Commit messages follow Conventional Commits
 - [ ] `CHANGELOG.md` / `README.md` / `REFERENCE.md` / `src/version.ts` updated if publishing (see [docs/versioning.md](../docs/versioning.md))
 - [ ] Examples still make sense if public API changed

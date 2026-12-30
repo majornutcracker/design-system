@@ -64,7 +64,7 @@ jobs:
       - run: yarn build
       - run: yarn lint
       - run: yarn typecheck
-      # No tests yet: add `yarn test` here when the packages get them.
+      - run: yarn test
 
   build-web:
     name: Build web (example)
