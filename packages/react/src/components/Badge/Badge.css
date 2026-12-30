@@ -1,0 +1,36 @@
+.mn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--mn-radius-full);
+  background: var(--mn-surface-hover);
+  color: var(--mn-text-secondary);
+  font: var(--mn-type-caption);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mn-badge--accent {
+  background: var(--mn-accent-subtle);
+  color: var(--mn-accent-text);
+}
+
+.mn-badge--solid {
+  background: var(--mn-primary);
+  color: var(--mn-on-primary);
+}
+
+/* The status color goes only in the icon. */
+.mn-badge--success > .mn-icon {
+  color: var(--mn-success);
+}
+
+.mn-badge--warning > .mn-icon {
+  color: var(--mn-warning);
+}
+
+.mn-badge--danger > .mn-icon {
+  color: var(--mn-danger);
+}

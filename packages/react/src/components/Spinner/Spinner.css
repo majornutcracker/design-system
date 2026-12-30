@@ -1,0 +1,29 @@
+.mn-spinner {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--mn-radius-full);
+  animation: mn-spin 800ms linear infinite;
+}
+
+.mn-spinner--lg {
+  width: 32px;
+  height: 32px;
+  border-width: 3px;
+  color: var(--mn-accent);
+}
+
+@keyframes mn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-spinner {
+    animation: none;
+  }
+}

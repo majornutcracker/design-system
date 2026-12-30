@@ -8,17 +8,31 @@ React (web) components built on [`@majornutcracker/design-system-core`](https://
 yarn add @majornutcracker/design-system-react @majornutcracker/design-system-core
 ```
 
-**Peers:** `react` `>=18`, `react-dom` `>=18`.
+**Peers:** `react` `>=18`, `react-dom` `>=18`. No other dependencies.
 
 ## Basic usage
 
 ```tsx
-import { ThemeProvider, Button } from "@majornutcracker/design-system-react";
+import "@majornutcracker/design-system-react/styles.css";
+import {
+  Button,
+  Text,
+  ThemeProvider,
+} from "@majornutcracker/design-system-react";
 
-<ThemeProvider mode="light">
-  <Button variant="primary">Save</Button>
-</ThemeProvider>;
+export default function App() {
+  return (
+    <ThemeProvider mode="light">
+      <Text as="h1" variant="headingXl">
+        New project
+      </Text>
+      <Button variant="accent">Create project</Button>
+    </ThemeProvider>
+  );
+}
 ```
+
+The fonts (Sora and DM Sans) are loaded by the project. How to connect them, and how to use the package with Tailwind 4: [Styles](./REFERENCE.md#styles).
 
 Full API and props: **[REFERENCE.md](./REFERENCE.md)**.
 
@@ -28,6 +42,7 @@ Full API and props: **[REFERENCE.md](./REFERENCE.md)**.
 yarn build
 yarn dev
 yarn typecheck
+yarn test
 yarn lint
 yarn clean
 ```

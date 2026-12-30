@@ -1,0 +1,39 @@
+:where([class^="mn-"], [class*=" mn-"]) {
+  box-sizing: border-box;
+}
+
+.mn-root {
+  background: var(--mn-bg);
+  color: var(--mn-text);
+  font: var(--mn-type-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Shared focus ring. */
+:where(
+  .mn-btn,
+  .mn-link,
+  .mn-check,
+  .mn-switch,
+  .mn-card--link,
+  .mn-tag__remove,
+  .mn-nav__link,
+  .mn-tab,
+  .mn-tab-panel,
+  .mn-breadcrumbs__link,
+  .mn-page,
+  .mn-menu__item,
+  .mn-table-scroll,
+  .mn-accordion__summary
+):focus-visible {
+  outline: var(--mn-focus-width) solid var(--mn-focus);
+  outline-offset: var(--mn-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([class^="mn-"], [class*=" mn-"]),
+  :where([class^="mn-"], [class*=" mn-"])::before,
+  :where([class^="mn-"], [class*=" mn-"])::after {
+    transition-duration: 0ms !important;
+  }
+}
