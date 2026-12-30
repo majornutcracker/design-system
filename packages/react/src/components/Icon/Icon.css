@@ -1,0 +1,22 @@
+.mn-icon {
+  display: block;
+  flex: none;
+  width: var(--mn-icon-md);
+  height: var(--mn-icon-md);
+}
+
+.mn-icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mn-icon--sm {
+  width: var(--mn-icon-sm);
+  height: var(--mn-icon-sm);
+}
+
+.mn-icon--lg {
+  width: var(--mn-icon-lg);
+  height: var(--mn-icon-lg);
+}

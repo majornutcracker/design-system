@@ -1,0 +1,16 @@
+/* Always underlined: a link must not depend on color alone. */
+.mn-link {
+  border-radius: 2px;
+  color: var(--mn-accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.mn-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.mn-link--quiet {
+  color: inherit;
+}

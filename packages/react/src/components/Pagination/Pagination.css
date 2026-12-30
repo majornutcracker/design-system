@@ -1,0 +1,54 @@
+.mn-pages {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mn-page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0 var(--mn-space-2);
+  border: 0;
+  border-radius: var(--mn-radius-md);
+  background: transparent;
+  color: var(--mn-text-secondary);
+  font: var(--mn-type-label);
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.mn-page:hover {
+  background: var(--mn-surface-hover);
+}
+
+.mn-page[aria-current="page"] {
+  background: var(--mn-primary);
+  color: var(--mn-on-primary);
+}
+
+.mn-page:disabled {
+  background: transparent;
+  color: var(--mn-text-disabled);
+  cursor: not-allowed;
+}
+
+.mn-page--gap,
+.mn-page--gap:hover {
+  background: transparent;
+  cursor: default;
+}
+
+/* On narrow screens only the current page and the arrows fit. */
+@media (max-width: 479px) {
+  .mn-pages__optional {
+    display: none;
+  }
+}

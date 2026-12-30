@@ -1,0 +1,154 @@
+.mn-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mn-field__label {
+  margin-bottom: var(--mn-space-2);
+  padding: 0;
+  color: var(--mn-text);
+  font: var(--mn-type-label);
+}
+
+.mn-field__optional {
+  color: var(--mn-text-tertiary);
+  font-weight: 400;
+}
+
+.mn-field__help,
+.mn-field__error {
+  margin-top: var(--mn-space-2);
+  font: var(--mn-type-body-sm);
+}
+
+.mn-field__help {
+  display: block;
+  color: var(--mn-text-tertiary);
+}
+
+.mn-field__error {
+  display: flex;
+  gap: var(--mn-space-1);
+  color: var(--mn-danger);
+}
+
+.mn-field__error > .mn-icon {
+  margin-top: 2px;
+}
+
+/* 16 px text: below that, iOS zooms in when the field gets the focus. */
+.mn-input {
+  display: block;
+  width: 100%;
+  height: var(--mn-control-md);
+  margin: 0;
+  padding: 0 var(--mn-space-3);
+  border: var(--mn-border-width) solid var(--mn-border-control);
+  border-radius: var(--mn-radius-md);
+  outline: none;
+  background: var(--mn-bg);
+  color: var(--mn-text);
+  font: var(--mn-type-body);
+  transition: border-color var(--mn-duration-fast) var(--mn-ease-standard);
+}
+
+.mn-input--sm {
+  height: var(--mn-control-sm);
+}
+
+.mn-input--lg {
+  height: var(--mn-control-lg);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .mn-input--sm {
+    font: var(--mn-type-body-sm);
+  }
+}
+
+.mn-input--multiline {
+  height: auto;
+  min-height: 96px;
+  padding: var(--mn-space-2) var(--mn-space-3);
+  resize: vertical;
+}
+
+.mn-input::placeholder {
+  color: var(--mn-text-tertiary);
+  opacity: 1;
+}
+
+.mn-input:hover {
+  border-color: var(--mn-text);
+}
+
+.mn-input:focus {
+  border-color: var(--mn-focus);
+  box-shadow: 0 0 0 1px var(--mn-focus);
+}
+
+.mn-input[aria-invalid="true"] {
+  border-color: var(--mn-danger);
+}
+
+.mn-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 1px var(--mn-danger);
+}
+
+.mn-input:disabled {
+  border-color: var(--mn-border);
+  background: var(--mn-surface);
+  color: var(--mn-text-disabled);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.mn-input:disabled::placeholder {
+  color: var(--mn-text-disabled);
+}
+
+/* Windows high contrast drops box shadows: keep a visible focus. */
+@media (forced-colors: active) {
+  .mn-input:focus {
+    outline: 2px solid;
+  }
+}
+
+.mn-input-wrap {
+  position: relative;
+  display: block;
+}
+
+.mn-input-wrap > .mn-icon {
+  position: absolute;
+  top: 50%;
+  color: var(--mn-text-tertiary);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.mn-input-wrap--start > .mn-icon {
+  left: var(--mn-space-3);
+}
+
+.mn-input-wrap--start > .mn-input {
+  padding-left: 40px;
+}
+
+.mn-input-wrap--end > .mn-icon {
+  right: var(--mn-space-3);
+}
+
+.mn-input-wrap--end > .mn-input {
+  padding-right: 40px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.mn-input-wrap--end > .mn-input:disabled {
+  cursor: not-allowed;
+}

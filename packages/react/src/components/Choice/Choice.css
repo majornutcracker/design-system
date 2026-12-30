@@ -1,0 +1,178 @@
+.mn-choice {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--mn-space-3);
+  color: var(--mn-text);
+  font: var(--mn-type-body);
+  cursor: pointer;
+}
+
+.mn-choice--disabled {
+  color: var(--mn-text-disabled);
+  cursor: not-allowed;
+}
+
+.mn-choice__content {
+  min-width: 0;
+}
+
+.mn-choice__help {
+  display: block;
+  color: var(--mn-text-tertiary);
+  font: var(--mn-type-body-sm);
+}
+
+.mn-choice--disabled .mn-choice__help {
+  color: inherit;
+}
+
+.mn-choice-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mn-space-3);
+}
+
+.mn-check {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0;
+  border: var(--mn-border-width) solid var(--mn-border-control);
+  border-radius: var(--mn-radius-sm);
+  background: var(--mn-bg);
+  appearance: none;
+  cursor: inherit;
+  transition: background-color var(--mn-duration-fast) var(--mn-ease-standard);
+}
+
+.mn-check:hover {
+  border-color: var(--mn-text);
+}
+
+.mn-check:checked,
+.mn-check:indeterminate {
+  border-color: var(--mn-accent-fill);
+  background: var(--mn-accent-fill);
+}
+
+.mn-check:checked::after,
+.mn-check:indeterminate::after {
+  position: absolute;
+  content: "";
+}
+
+.mn-check:checked::after {
+  top: 2px;
+  left: 6px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--mn-on-accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.mn-check:indeterminate::after {
+  top: 8px;
+  left: 4px;
+  width: 10px;
+  height: 2px;
+  border: 0;
+  background: var(--mn-on-accent);
+  transform: none;
+}
+
+.mn-check--radio {
+  border-radius: var(--mn-radius-full);
+}
+
+/* A radio group with nothing chosen also matches :indeterminate. */
+.mn-check--radio:indeterminate {
+  border-color: var(--mn-border-control);
+  background: var(--mn-bg);
+}
+
+.mn-check--radio:indeterminate::after {
+  content: none;
+}
+
+.mn-check--radio:checked {
+  border-color: var(--mn-accent);
+  background: var(--mn-bg);
+}
+
+.mn-check--radio:checked::after {
+  top: 4px;
+  left: 4px;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: var(--mn-radius-full);
+  background: var(--mn-accent);
+  transform: none;
+}
+
+.mn-check:disabled {
+  border-color: var(--mn-border);
+  background: var(--mn-surface-hover);
+}
+
+.mn-check:disabled:checked::after {
+  border-color: var(--mn-text-disabled);
+}
+
+.mn-check:disabled:indeterminate::after,
+.mn-check--radio:disabled:checked::after {
+  background: var(--mn-text-disabled);
+}
+
+.mn-switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: var(--mn-radius-full);
+  background: var(--mn-border-control);
+  appearance: none;
+  cursor: inherit;
+  transition: background-color var(--mn-duration-base) var(--mn-ease-standard);
+}
+
+.mn-switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--mn-radius-full);
+  background: var(--mn-neutral-0);
+  content: "";
+  transition: transform var(--mn-duration-base) var(--mn-ease-standard);
+}
+
+.mn-switch:checked {
+  background: var(--mn-accent-fill);
+}
+
+.mn-switch:checked::after {
+  transform: translateX(16px);
+}
+
+.mn-switch:disabled {
+  background: var(--mn-border);
+}
+
+/* Forced colors drop the backgrounds these controls are drawn with. */
+@media (forced-colors: active) {
+  .mn-check,
+  .mn-switch {
+    appearance: auto;
+  }
+
+  .mn-check::after,
+  .mn-switch::after {
+    content: none !important;
+  }
+}

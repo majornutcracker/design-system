@@ -15,6 +15,7 @@
     "dev:react-native:ios": "turbo run ios --filter=example-react-native",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "precommit": "lint-staged && turbo run lint typecheck --ui=stream --output-logs=errors-only",

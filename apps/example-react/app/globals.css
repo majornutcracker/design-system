@@ -1,0 +1,82 @@
+@import "@majornutcracker/design-system-react/styles.css";
+
+/* The families come from next/font (see layout.tsx). */
+:root {
+  --mn-font-display: var(--font-sora), system-ui, sans-serif;
+  --mn-font-sans: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.hero,
+.section {
+  max-width: var(--mn-container-page);
+  margin: 0 auto;
+  padding: 0 var(--mn-space-4);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--mn-space-6);
+  padding-block: var(--mn-space-16);
+}
+
+.hero > p {
+  max-width: 560px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mn-space-6);
+  padding-block: var(--mn-space-12);
+}
+
+.section > h2 {
+  padding-top: var(--mn-space-6);
+  border-top: 1px solid var(--mn-border);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mn-space-3);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mn-space-4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--mn-space-6);
+}
+
+.swatch {
+  height: 64px;
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-lg);
+}
+
+@media (min-width: 768px) {
+  .hero,
+  .section {
+    padding-inline: var(--mn-space-8);
+  }
+
+  .hero {
+    padding-block: var(--mn-space-24);
+  }
+}

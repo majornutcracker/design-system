@@ -1,0 +1,32 @@
+.mn-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--mn-space-2);
+  margin: 0;
+  padding: 0;
+  color: var(--mn-text-tertiary);
+  font: var(--mn-type-body-sm);
+  list-style: none;
+}
+
+.mn-breadcrumbs__item {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-space-2);
+}
+
+.mn-breadcrumbs__link {
+  border-radius: 2px;
+  color: var(--mn-text-secondary);
+  text-decoration: none;
+}
+
+.mn-breadcrumbs__link:hover {
+  color: var(--mn-text);
+  text-decoration: underline;
+}
+
+.mn-breadcrumbs [aria-current="page"] {
+  color: var(--mn-text);
+}

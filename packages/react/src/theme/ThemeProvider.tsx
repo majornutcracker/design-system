@@ -2,55 +2,67 @@ import {
   createContext,
   useContext,
   useMemo,
+  type ComponentPropsWithoutRef,
   type CSSProperties,
-  type ReactNode,
 } from "react";
 import {
   createTheme,
   cssVariables,
+  darkTheme,
   defaultTheme,
+  lightTheme,
   type CreateThemeOptions,
   type Theme,
   type ThemeMode,
 } from "@majornutcracker/design-system-core";
+import { cx } from "../utils/cx";
 
 const ThemeContext = createContext<Theme>(defaultTheme);
 
-export type ThemeProviderProps = {
+export type ThemeProviderProps = ComponentPropsWithoutRef<"div"> & {
+  /** Used unless `theme.mode` is set. */
   mode?: ThemeMode;
+  /** Overrides on top of the light or dark theme. */
   theme?: CreateThemeOptions;
-  children: ReactNode;
-  className?: string;
-  style?: CSSProperties;
 };
+
+/** Only the variables that differ from the stylesheet go inline. */
+function overriddenVariables(theme: Theme): CSSProperties {
+  const base = cssVariables(theme.mode === "dark" ? darkTheme : lightTheme);
+
+  return Object.fromEntries(
+    Object.entries(cssVariables(theme)).filter(
+      ([name, value]) => base[name] !== value,
+    ),
+  ) as CSSProperties;
+}
 
 export function ThemeProvider({
   mode = "light",
-  theme: themeOverrides,
-  children,
+  theme: overrides,
   className,
   style,
+  ...rest
 }: ThemeProviderProps) {
   const theme = useMemo(
-    () =>
-      createTheme({ ...themeOverrides, mode: themeOverrides?.mode ?? mode }),
-    [mode, themeOverrides],
+    () => createTheme({ ...overrides, mode: overrides?.mode ?? mode }),
+    [mode, overrides],
   );
-  const cssVars = useMemo(() => cssVariables(theme) as CSSProperties, [theme]);
+  const variables = useMemo(() => overriddenVariables(theme), [theme]);
 
   return (
     <ThemeContext.Provider value={theme}>
       <div
-        className={className}
+        className={cx("mn-root", className)}
         data-theme={theme.mode}
-        style={{ ...cssVars, ...style }}
-      >
-        {children}
-      </div>
+        style={{ ...variables, ...style }}
+        {...rest}
+      />
     </ThemeContext.Provider>
   );
 }
 
+/** Tokens of the closest provider, for values that CSS cannot reach. */
 export function useTheme(): Theme {
   return useContext(ThemeContext);
 }

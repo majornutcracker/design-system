@@ -5,62 +5,75 @@ people using a screen reader, a keyboard, larger text or higher contrast. This p
 what the current version supports, what it does not yet, and how to report a barrier.
 
 The target is [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA on the web and the
-platform guidelines on iOS and Android. The packages are at `0.x`: components are still
-few, and the limitations below are known work.
+platform guidelines on iOS and Android. The packages are at `0.x`, and the limitations
+below are known work.
 
 ## What is supported
 
 ### Color tokens (`@majornutcracker/design-system-core`)
 
-Color pairs in the light and dark themes meet AA contrast against the backgrounds
-they are meant for:
+Every pair of colors that components use together meets AA in both themes: 4.5:1 for
+text and 3:1 for borders, icons and focus (WCAG 1.4.3 and 1.4.11). The tests in
+`packages/core/src/theme/contrast.test.ts` fail if a change breaks one. Some of them:
 
-| Pair                     | Light   | Dark    |
-| ------------------------ | ------- | ------- |
-| `onPrimary` on `primary` | 6.20:1  | 5.84:1  |
-| `onSurface` on `surface` | 17.40:1 | 16.65:1 |
-| `focus` on `background`  | 3.10:1  | 8.28:1  |
+| Pair                        | Light   | Dark    |
+| --------------------------- | ------- | ------- |
+| `text` on `bg`              | 18.98:1 | 18.98:1 |
+| `textTertiary` on `surface` | 5.92:1  | 6.34:1  |
+| `accentText` on `bg`        | 5.59:1  | 10.29:1 |
+| `onAccent` on `accentFill`  | 5.59:1  | 5.59:1  |
+| `danger` on `bg`            | 5.61:1  | 7.54:1  |
+| `borderControl` on `bg`     | 4.50:1  | 4.22:1  |
+| `focus` on `bg`             | 4.32:1  | 6.76:1  |
 
-New color pairs must keep at least 4.5:1 for text and 3:1 for non-text UI (WCAG 1.4.3
-and 1.4.11).
+`accent` (violet 500) is for shapes and lines. Text over violet goes on `accentFill`.
 
-### `Button` on the web (`@majornutcracker/design-system-react`)
+### On both platforms
 
-- Renders a native `<button>` (`type="button"` by default), so it gets the button role,
-  keyboard activation with <kbd>Enter</kbd> and <kbd>Space</kbd>, and tab order for
-  free.
-- `disabled` sets the native attribute, which removes it from the tab order and announces
-  it as unavailable.
-- Every `<button>` attribute, `aria-*` included, passes through.
-- It does not remove the browser's focus outline.
+- A status never depends on color alone: badges, alerts and field errors also have an
+  icon and a text.
+- Fields always show their label. An error replaces the help text and is announced.
+- Icon-only buttons require a `label`.
+- `loading` announces the button as busy and ignores repeated presses.
+- Toasts are announced, last six seconds and are not for errors, which go in an `Alert`.
+- Every default text for screen readers (`"Close"`, `"Loading"`…) can be translated with
+  a prop.
 
-### `Button` on React Native (`@majornutcracker/design-system-react-native`)
+### Web (`@majornutcracker/design-system-react`)
 
-- `accessibilityRole="button"`, and the label is the button's text, so VoiceOver and
-  TalkBack announce it as "\<label\>, button".
-- `disabled` is passed to `Pressable`, which also reports it to assistive technologies.
-- The label is a `Text` with font scaling on, so it follows Dynamic Type (iOS) and the
-  font size setting (Android).
-- Every `Pressable` prop passes through (`accessibilityHint`, `hitSlop`,
-  `accessibilityLabel`…).
+- Built on native elements: `<button>`, `<dialog>`, `<details>`, `<select>` and real
+  checkboxes and radios.
+- Keyboard: arrows, <kbd>Home</kbd> and <kbd>End</kbd> in `Tabs` and `Menu`, first letter
+  in `Menu`, <kbd>Escape</kbd> in `Dialog`, `Menu`, `Tooltip` and the mobile menu of
+  `NavBar`. Closing gives the focus back.
+- A 2 px focus ring on every control, visible only with the keyboard.
+- `prefers-reduced-motion` turns off animations and transitions. Controls stay visible in
+  forced colors (Windows high contrast).
+- Inputs use 16 px text on phones, so iOS does not zoom in.
+- Every component runs through [axe](https://github.com/dequelabs/axe-core) in the tests.
+
+### React Native (`@majornutcracker/design-system-react-native`)
+
+- Roles, names and states (`checked`, `selected`, `expanded`, `busy`, `disabled`) for
+  VoiceOver and TalkBack.
+- Touch targets of at least 44 pt: smaller controls extend their area with `hitSlop`.
+- Text follows Dynamic Type (iOS) and the font size setting (Android), and controls grow
+  with it.
+- `Switch` and `Spinner` are the ones of the platform.
 
 ## Known limitations
 
-- **Focus indicator (web).** `Button` relies on the browser's default outline; the
-  `focus` color token is not applied yet, and `focus` on `background` in the light theme
-  is only just at 3:1.
+- **Not tested by hand with every screen reader.** Checks are automated, plus keyboard
+  use in Chromium. Reports from real use are very welcome.
 - **Text size (web).** Font sizes are set in pixels, so they follow page zoom but not
   the browser's default font size setting.
-- **Touch target size (React Native).** At the default line height, `sm` is about 27 pt
-  tall and `md` about 37 pt, below the 44 pt (iOS) and 48 dp (Android) guidelines. Add
-  `hitSlop` or use `lg` until this is fixed.
-- **`secondary` button border.** The `outline` color is 1.30:1 against `surface` in the
-  light theme (1.65:1 in dark). The label still meets contrast, but the button's edge is
-  faint.
-- **Disabled state.** Disabled buttons are shown at 50% opacity; WCAG does not require
-  contrast for disabled controls, but they can be hard to read.
-- **Reduced motion.** There are no animations yet. Any that are added must respect
-  `prefers-reduced-motion` and the platform "reduce motion" setting.
+- **`Menu` and `Tooltip` (web)** do not move to the other side when there is no room, and
+  a container with `overflow: hidden` clips them.
+- **Android target size.** 44 dp is below the 48 dp that Material recommends. It meets
+  WCAG 2.5.8.
+- **Hardware keyboard (React Native).** The focus indicator is the one of the platform.
+- **Disabled controls** have low contrast on purpose. WCAG does not require it, but keep
+  the reason visible nearby.
 
 ## Reporting a barrier
 

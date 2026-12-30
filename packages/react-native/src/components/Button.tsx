@@ -1,107 +1,242 @@
+import { forwardRef } from "react";
 import {
+  ActivityIndicator,
   Pressable,
-  Text,
+  Text as NativeText,
   type PressableProps,
   type StyleProp,
-  type TextStyle,
   type ViewStyle,
 } from "react-native";
-import { defaultTheme, type Theme } from "@majornutcracker/design-system-core";
+import type { ControlSize, Theme } from "@majornutcracker/design-system-core";
+import { useTextStyle, useTheme } from "../theme/ThemeProvider";
+import { hitSlopFor } from "../utils/hitSlop";
+import type { PressableRef, RefComponent } from "../utils/refs";
+import type { IconComponent } from "./Icon";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonVariant =
+  "primary" | "accent" | "secondary" | "ghost" | "danger";
+export type ButtonSize = ControlSize;
 
-export type ButtonProps = Omit<PressableProps, "children" | "style"> & {
+type SharedProps = Omit<
+  PressableProps,
+  "children" | "style" | "disabled" | "ref"
+> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  children: string;
-  theme?: Theme;
+  disabled?: boolean;
+  /** Shows a spinner and ignores presses. */
+  loading?: boolean;
   style?: StyleProp<ViewStyle>;
-  textStyle?: StyleProp<TextStyle>;
 };
 
-const sizePadding: Record<
-  ButtonSize,
-  { x: keyof Theme["spacing"]; y: keyof Theme["spacing"] }
-> = {
-  sm: { x: "sm", y: "xs" },
-  md: { x: "md", y: "sm" },
-  lg: { x: "lg", y: "md" },
+type VariantColors = {
+  background: string;
+  pressed: string;
+  border: string;
+  content: string;
 };
 
-export function Button({
-  variant = "primary",
-  size = "md",
-  children,
-  theme = defaultTheme,
-  style,
-  textStyle,
-  disabled,
-  ...rest
-}: ButtonProps) {
-  const padding = sizePadding[size];
+function variantColors(
+  { color }: Theme,
+  variant: ButtonVariant,
+  disabled: boolean,
+): VariantColors {
+  if (disabled) {
+    const isFilled = variant !== "secondary" && variant !== "ghost";
+    const background = isFilled ? color.surfaceHover : "transparent";
 
-  const variantStyles: Record<ButtonVariant, ViewStyle> = {
+    return {
+      background,
+      pressed: background,
+      border: variant === "secondary" ? color.border : "transparent",
+      content: color.textDisabled,
+    };
+  }
+
+  const variants: Record<ButtonVariant, VariantColors> = {
     primary: {
-      backgroundColor: theme.color.primary,
-      borderColor: theme.color.primary,
+      background: color.primary,
+      pressed: color.primaryHover,
+      border: "transparent",
+      content: color.onPrimary,
+    },
+    accent: {
+      background: color.accentFill,
+      pressed: color.accentFillHover,
+      border: "transparent",
+      content: color.onAccent,
     },
     secondary: {
-      backgroundColor: theme.color.surface,
-      borderColor: theme.color.outline,
+      background: "transparent",
+      pressed: color.surfaceHover,
+      border: color.borderControl,
+      content: color.text,
     },
     ghost: {
-      backgroundColor: "transparent",
-      borderColor: "transparent",
+      background: "transparent",
+      pressed: color.surfaceHover,
+      border: "transparent",
+      content: color.text,
+    },
+    danger: {
+      background: color.dangerFill,
+      pressed: color.dangerFillHover,
+      border: "transparent",
+      content: color.onDanger,
     },
   };
 
-  const labelColor: Record<ButtonVariant, string> = {
-    primary: theme.color.onPrimary,
-    secondary: theme.color.onSurface,
-    ghost: theme.color.onSurface,
+  return variants[variant];
+}
+
+/** Everything both buttons share: colors, states and touch area. */
+function useButton({
+  variant,
+  size,
+  disabled = false,
+  loading = false,
+}: Pick<SharedProps, "disabled" | "loading"> & {
+  variant: ButtonVariant;
+  size: ButtonSize;
+}) {
+  const theme = useTheme();
+  const colors = variantColors(theme, variant, disabled);
+  const height = theme.size.control[size];
+
+  return {
+    theme,
+    height,
+    contentColor: colors.content,
+    pressableProps: {
+      accessibilityRole: "button",
+      accessibilityState: { disabled: disabled || loading, busy: loading },
+      disabled: disabled || loading,
+      hitSlop: hitSlopFor(theme, height),
+    } as const,
+    boxStyle: (pressed: boolean): ViewStyle => ({
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      minHeight: height,
+      borderWidth: theme.size.borderWidth,
+      borderColor: colors.border,
+      borderRadius: theme.radius.md,
+      backgroundColor: pressed ? colors.pressed : colors.background,
+    }),
   };
+}
+
+const paddingFor = { sm: 3, md: 4, lg: 6 } as const;
+
+export type ButtonProps = SharedProps & {
+  /** A verb and its object: "Send message", not "OK". */
+  children: string;
+  startIcon?: IconComponent;
+  endIcon?: IconComponent;
+};
+
+export const Button: RefComponent<ButtonProps, PressableRef> = forwardRef<
+  PressableRef,
+  ButtonProps
+>(function Button(
+  {
+    variant = "primary",
+    size = "md",
+    disabled,
+    loading = false,
+    startIcon: StartIcon,
+    endIcon: EndIcon,
+    style,
+    children,
+    ...rest
+  },
+  ref,
+) {
+  const text = useTextStyle();
+  const { theme, contentColor, pressableProps, boxStyle } = useButton({
+    variant,
+    size,
+    disabled,
+    loading,
+  });
+  const icon = { size: theme.size.icon.md, color: contentColor };
 
   return (
     <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
+      ref={ref}
+      {...pressableProps}
       style={({ pressed }) => [
+        boxStyle(pressed),
         {
-          alignItems: "center",
-          justifyContent: "center",
-          paddingHorizontal: theme.spacing[padding.x],
-          paddingVertical: theme.spacing[padding.y],
-          borderWidth: 1,
-          borderRadius: theme.radius.md,
-          opacity: disabled ? 0.5 : pressed ? 0.85 : 1,
-          ...variantStyles[variant],
+          gap: theme.spacing[2],
+          paddingHorizontal: theme.spacing[paddingFor[size]],
+          paddingVertical: theme.spacing[1],
         },
         style,
       ]}
       {...rest}
     >
-      <Text
+      {loading ? (
+        <ActivityIndicator size="small" color={contentColor} />
+      ) : (
+        StartIcon && <StartIcon {...icon} />
+      )}
+      <NativeText
         style={[
-          {
-            color: labelColor[variant],
-            fontSize:
-              theme.typography.fontSize[
-                size === "sm" ? "sm" : size === "lg" ? "lg" : "md"
-              ],
-            fontWeight: String(
-              theme.typography.fontWeight.medium,
-            ) as TextStyle["fontWeight"],
-            lineHeight:
-              theme.typography.fontSize[
-                size === "sm" ? "sm" : size === "lg" ? "lg" : "md"
-              ] * theme.typography.lineHeight.tight,
-          },
-          textStyle,
+          text("label"),
+          { color: contentColor, flexShrink: 1, textAlign: "center" },
+          size === "lg" && { fontSize: 16, lineHeight: 24 },
         ]}
       >
         {children}
-      </Text>
+      </NativeText>
+      {EndIcon && !loading && <EndIcon {...icon} />}
     </Pressable>
   );
-}
+});
+
+export type IconButtonProps = SharedProps & {
+  /** Accessible name: the icon alone says nothing to a screen reader. */
+  label: string;
+  icon: IconComponent;
+};
+
+export const IconButton: RefComponent<IconButtonProps, PressableRef> =
+  forwardRef<PressableRef, IconButtonProps>(function IconButton(
+    {
+      label,
+      icon: IconElement,
+      variant = "ghost",
+      size = "md",
+      disabled,
+      loading = false,
+      style,
+      ...rest
+    },
+    ref,
+  ) {
+    const { theme, height, contentColor, pressableProps, boxStyle } = useButton(
+      {
+        variant,
+        size,
+        disabled,
+        loading,
+      },
+    );
+
+    return (
+      <Pressable
+        ref={ref}
+        {...pressableProps}
+        accessibilityLabel={label}
+        style={({ pressed }) => [boxStyle(pressed), { width: height }, style]}
+        {...rest}
+      >
+        {loading ? (
+          <ActivityIndicator size="small" color={contentColor} />
+        ) : (
+          <IconElement size={theme.size.icon.md} color={contentColor} />
+        )}
+      </Pressable>
+    );
+  });

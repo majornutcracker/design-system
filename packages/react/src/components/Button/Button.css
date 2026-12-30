@@ -1,0 +1,124 @@
+.mn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mn-space-2);
+  height: var(--mn-control-md);
+  margin: 0;
+  padding: 0 var(--mn-space-4);
+  border: var(--mn-border-width) solid transparent;
+  border-radius: var(--mn-radius-md);
+  background: transparent;
+  color: var(--mn-text);
+  font: var(--mn-type-label);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--mn-duration-fast) var(--mn-ease-standard),
+    border-color var(--mn-duration-fast) var(--mn-ease-standard);
+}
+
+.mn-btn--sm {
+  height: var(--mn-control-sm);
+  padding: 0 var(--mn-space-3);
+}
+
+.mn-btn--lg {
+  height: var(--mn-control-lg);
+  padding: 0 var(--mn-space-6);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.mn-btn--block {
+  width: 100%;
+}
+
+.mn-btn--icon {
+  width: var(--mn-control-md);
+  padding: 0;
+}
+
+.mn-btn--icon.mn-btn--sm {
+  width: var(--mn-control-sm);
+}
+
+.mn-btn--icon.mn-btn--lg {
+  width: var(--mn-control-lg);
+}
+
+.mn-btn--primary {
+  background: var(--mn-primary);
+  color: var(--mn-on-primary);
+}
+
+.mn-btn--accent {
+  background: var(--mn-accent-fill);
+  color: var(--mn-on-accent);
+}
+
+.mn-btn--secondary {
+  border-color: var(--mn-border-control);
+}
+
+.mn-btn--danger {
+  background: var(--mn-danger-fill);
+  color: var(--mn-on-danger);
+}
+
+@media (hover: hover) {
+  .mn-btn--primary:hover {
+    background: var(--mn-primary-hover);
+  }
+
+  .mn-btn--accent:hover {
+    background: var(--mn-accent-fill-hover);
+  }
+
+  .mn-btn--secondary:hover,
+  .mn-btn--ghost:hover {
+    background: var(--mn-surface-hover);
+  }
+
+  .mn-btn--danger:hover {
+    background: var(--mn-danger-fill-hover);
+  }
+}
+
+.mn-btn--primary:active {
+  background: var(--mn-primary-hover);
+}
+
+.mn-btn--accent:active {
+  background: var(--mn-accent-fill-hover);
+}
+
+.mn-btn--secondary:active,
+.mn-btn--ghost:active {
+  background: var(--mn-surface-hover);
+}
+
+.mn-btn--danger:active {
+  background: var(--mn-danger-fill-hover);
+}
+
+.mn-btn:disabled {
+  border-color: transparent;
+  background: var(--mn-surface-hover);
+  color: var(--mn-text-disabled);
+  cursor: not-allowed;
+}
+
+.mn-btn--ghost:disabled,
+.mn-btn--secondary:disabled {
+  background: transparent;
+}
+
+.mn-btn--secondary:disabled {
+  border-color: var(--mn-border);
+}
+
+.mn-btn[aria-busy="true"] {
+  cursor: progress;
+}

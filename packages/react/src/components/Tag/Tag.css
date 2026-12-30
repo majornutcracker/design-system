@@ -1,0 +1,36 @@
+.mn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mn-space-1);
+  height: 32px;
+  padding: 0 var(--mn-space-3);
+  border: var(--mn-border-width) solid var(--mn-border);
+  border-radius: var(--mn-radius-full);
+  color: var(--mn-text);
+  font: var(--mn-type-body-sm);
+  white-space: nowrap;
+}
+
+.mn-tag--removable {
+  padding-right: var(--mn-space-1);
+}
+
+.mn-tag__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mn-radius-full);
+  background: transparent;
+  color: var(--mn-text-tertiary);
+  cursor: pointer;
+}
+
+.mn-tag__remove:hover {
+  background: var(--mn-surface-hover);
+  color: var(--mn-text);
+}
