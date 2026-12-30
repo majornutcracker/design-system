@@ -58,6 +58,7 @@ docs/
 | `yarn build`                     | Build all packages under `packages/*`                     |
 | `yarn lint`                      | Lint via Turbo (tsc / `expo lint`)                        |
 | `yarn typecheck`                 | Typecheck via Turbo                                       |
+| `yarn test`                      | Tests of every package via Turbo                          |
 | `yarn format`                    | Prettier write                                            |
 | `yarn format:check`              | Prettier check (no write)                                 |
 | `yarn precommit`                 | Same as Husky pre-commit (lint-staged + lint + typecheck) |
@@ -129,6 +130,18 @@ chore: bump prettier
 
 Common types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 
+## Adding or changing a component
+
+The visual rules come from the Majornutcracker design system: white, void and one violet accent.
+
+1. **Tokens first.** Components read semantic tokens (`accentFill`), never the palette (`violet[600]`) or a literal color. A missing role is added to `packages/core/src/theme/semanticColors.ts` for both modes, with its pairs in `contrast.test.ts`.
+2. **Same name and props on both platforms** when the concept is the same (`variant`, `tone`, `size`, `loading`). What changes follows the platform: `onClick` / `onPress`, icons as elements on the web and as components on native.
+3. **Web:** one folder per component in `packages/react/src/components/`, with its `.css` next to it. Class names start with `mn-`; the build puts every file in one stylesheet, inside cascade layers. Prefer native elements (`<dialog>`, `<details>`, `<select>`) and add no runtime dependencies.
+4. **React Native:** one file per component in `packages/react-native/src/components/`. Use `minHeight` instead of `height` so larger text fits, and `hitSlopFor` when the control is smaller than 44 pt.
+5. **Text for people is a prop.** Any default string (`"Close"`, `"Loading"`) needs a prop to translate it.
+6. **Test behavior, not markup:** keyboard, focus and what a screen reader gets. On the web also add the component to `accessibility.test.tsx`, which runs axe.
+7. Add it to the example app, to the package's `REFERENCE.md` and to `## [Unreleased]` in its `CHANGELOG.md`.
+
 ## Versioning and changelogs
 
 Package SemVer rules (when `core` vs adapters bump, and how adapters reset on `core` releases) are documented in:
@@ -150,7 +163,7 @@ Also note:
 - [ ] Branch name follows [docs/branching.md](./docs/branching.md) (`<type>/<scope>/<short-description>`)
 - [ ] PR title is a Conventional Commit (it becomes the squash commit on `main`)
 - [ ] `yarn build` succeeds
-- [ ] `yarn lint`, `yarn typecheck`, and `yarn format:check` pass
+- [ ] `yarn lint`, `yarn typecheck`, `yarn test`, and `yarn format:check` pass
 - [ ] Commit messages follow Conventional Commits
 - [ ] Package version / changelog updated if publishing (see [versioning](./docs/versioning.md) and [publishing](./docs/publishing.md))
 - [ ] Examples still run if you touched public APIs (`yarn dev:react` / `yarn dev:react-native`)

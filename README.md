@@ -1,6 +1,6 @@
 # @majornutcracker/design-system
 
-Agnostic design system for web and React Native. Monorepo powered by Yarn workspaces and Turborepo.
+The design system of Majornutcracker for web and React Native: white, void and one violet accent, in light and dark. Monorepo powered by Yarn workspaces and Turborepo.
 
 ## Packages
 
@@ -51,6 +51,7 @@ Run them from a terminal (not a non-interactive runner). Turbo uses its TUI to a
 yarn install
 yarn build
 yarn typecheck
+yarn test
 yarn clean
 yarn dev:react              # Next.js example on :3000
 yarn dev:react-native       # Expo Metro (bare workflow)
