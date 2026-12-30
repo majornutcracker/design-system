@@ -10,17 +10,29 @@ yarn add @majornutcracker/design-system-core
 
 ## Basic usage
 
+In TypeScript:
+
 ```ts
-import {
-  color,
-  createTheme,
-  lightTheme,
-  darkTheme,
-} from "@majornutcracker/design-system-core";
+import { createTheme } from "@majornutcracker/design-system-core";
 
 const theme = createTheme({ mode: "dark" });
-const primary = color.green[600];
+
+theme.color.accentFill; // "#5A51E6"
+theme.spacing[4]; // 16
 ```
+
+In CSS, with light and dark through `data-theme`:
+
+```css
+@import "@majornutcracker/design-system-core/tokens.css";
+
+h1 {
+  color: var(--mn-text);
+  font: var(--mn-type-heading-xl);
+}
+```
+
+The titles use [Sora](https://fonts.google.com/specimen/Sora) and the text [DM Sans](https://fonts.google.com/specimen/DM+Sans). Loading them is up to the project.
 
 Full API, tokens, and types: **[REFERENCE.md](./REFERENCE.md)**.
 
@@ -30,6 +42,7 @@ Full API, tokens, and types: **[REFERENCE.md](./REFERENCE.md)**.
 yarn build
 yarn dev
 yarn typecheck
+yarn test
 yarn lint
 yarn clean
 ```
