@@ -35,7 +35,7 @@ The private examples under `apps/` depend on `*` deliberately — they are never
 
 1. Bump `core`:
    - **minor** — additive API, new tokens/themes, non-breaking fixes that ship with `core`
-   - **major** — breaking changes to tokens, theme shape, or exports
+   - **major** — breaking changes to tokens, theme shape, or exports. Before `1.0.0` these go in a **minor**, marked as **Breaking** in the changelog
 2. Set **both** `react` and `react-native` to that exact version (`x.y.0`).
 3. Point their dependency on `@majornutcracker/design-system-core` to that version.
 4. Sync runtime version strings (see [Version constants](#version-constants)).
