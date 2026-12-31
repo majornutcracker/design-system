@@ -235,6 +235,8 @@ jobs:
           LANG: en_US.UTF-8
         run: pod install
 
+      # The generic destination also builds x86_64 (Intel Macs), which doubles
+      # the time: arm64 is enough to know that it compiles.
       - name: Build (iphonesimulator, no code signing)
         working-directory: apps/example-react-native/ios
         run: |
@@ -247,4 +249,5 @@ jobs:
             -configuration Debug \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
+            ARCHS=arm64 \
             CODE_SIGNING_ALLOWED=NO
