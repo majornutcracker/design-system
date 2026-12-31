@@ -88,11 +88,34 @@ Returns the `Theme` of the closest provider (`defaultTheme` without one), for va
 ## Common rules
 
 - Attributes and `ref` pass through to the main element. In fields and choices, `className` goes to the wrapper and the rest to the control.
-- `as` changes the element, for router links: `<ButtonLink as={NextLink} href="/">`.
+- `as` changes the element, for router links: `<ButtonLink as={NextLink} href="/">`. In a Server Component of Next.js, see [Next.js links](#nextjs-links).
 - Icons are elements: `startIcon={<PlusIcon />}`. Use [Tabler Icons](https://tabler.io/icons), outline. The stylesheet sets their size.
 - Every default text (`"Close"`, `"Loading"`…) has a prop to translate it, and all of them can be translated once in `ThemeProvider`. The prop wins.
 - What floats (`Tooltip`, `InfoTip`, `Popover`, `Menu`) stays on screen, changes side when it does not fit, and no container with scroll cuts it.
 - `size="sm"` is for tight spaces. On touch screens a 32 px button takes 40 px of touch.
+
+### Next.js links
+
+In a Server Component, passing `next/link` to `as` breaks the build: `Functions cannot be passed directly to Client Components`. There, `next/link` is a server function. Export it once from a client module:
+
+```ts
+// next-link.ts
+"use client";
+
+export { default as NextLink } from "next/link";
+```
+
+```tsx
+import { NextLink } from "./next-link";
+
+<ButtonLink as={NextLink} href="/">
+  Home
+</ButtonLink>;
+```
+
+This works in Server and Client Components. In a file that already has `"use client"`, `next/link` can be passed directly. Without `as`, the link is a plain `<a>`, which reloads the page.
+
+Props that are functions, such as `getHref` in `Pagination`, always need a Client Component.
 
 ## Typography and actions
 
