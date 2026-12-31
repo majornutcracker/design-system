@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import type { ThemeMode } from "@majornutcracker/design-system-core";
+import { brand, type ThemeMode } from "@majornutcracker/design-system-core";
 import {
   Accordion,
   AccordionItem,
@@ -22,6 +22,7 @@ import {
   Link,
   List,
   ListItem,
+  Logo,
   Menu,
   MenuItem,
   MenuSeparator,
@@ -68,15 +69,7 @@ export default function HomePage() {
     <ThemeProvider mode={mode} className="page">
       <ToastProvider>
         <NavBar
-          brand={
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={`https://cdn.majornutcracker.com/ui-kit/logo/isotipo-${mode === "light" ? "full-light" : "white-dark"}.svg`}
-              alt="Majornutcracker"
-              width={32}
-              height={32}
-            />
-          }
+          brand={<Logo variant="isotype" />}
           action={
             <Button
               size="sm"
@@ -119,6 +112,7 @@ export default function HomePage() {
             </Text>
           </header>
 
+          <Logos />
           <Foundations />
           <Actions />
           <Forms />
@@ -128,6 +122,20 @@ export default function HomePage() {
           <Overlays />
           <Data />
         </main>
+        <footer className="footer">
+          <Logo variant="poweredBy" tone="mono" />
+          <div className="row">
+            <Link quiet href={brand.urls.developers}>
+              Developers
+            </Link>
+            <Link quiet href={brand.urls.github}>
+              GitHub
+            </Link>
+            <Link quiet href={`mailto:${brand.emails.contact}`}>
+              Contact
+            </Link>
+          </div>
+        </footer>
       </ToastProvider>
     </ThemeProvider>
   );
@@ -310,6 +318,24 @@ function Forms() {
           <Switch label="Weekly summary" />
           <Switch label="Disabled" disabled />
         </div>
+      </div>
+    </Section>
+  );
+}
+
+function Logos() {
+  return (
+    <Section id="logos" title="Logo">
+      <div className="row">
+        <Logo />
+        <Logo tone="mono" />
+        <Logo variant="isotype" width={56} />
+        <Logo variant="isotype" tone="mono" width={56} />
+      </div>
+      <div className="row">
+        <Logo variant="tagline" />
+        <Logo variant="poweredBy" />
+        <Logo variant="poweredBy" tone="mono" />
       </div>
     </Section>
   );

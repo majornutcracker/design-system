@@ -14,6 +14,7 @@ import {
   IconButton,
   List,
   ListItem,
+  Logo,
   Progress,
   Radio,
   RadioGroup,
@@ -81,6 +82,7 @@ function Catalog({ onToggleMode }: { onToggleMode: () => void }) {
       }}
     >
       <View style={{ gap: spacing[4] }}>
+        <Logo />
         <Text variant="display">Clear by default</Text>
         <Text variant="bodyLg" tone="secondary">
           White, void and one violet accent. Every component, in light and dark.
@@ -93,6 +95,7 @@ function Catalog({ onToggleMode }: { onToggleMode: () => void }) {
         </Button>
       </View>
 
+      <Logos />
       <Buttons />
       <Forms />
       <SmallPieces />
@@ -134,6 +137,23 @@ function Row({ children }: { children: ReactNode }) {
     >
       {children}
     </View>
+  );
+}
+
+function Logos() {
+  return (
+    <Section title="Logo">
+      <Row>
+        <Logo tone="mono" />
+        <Logo variant="isotype" width={56} />
+        <Logo variant="isotype" tone="mono" width={56} />
+      </Row>
+      <Row>
+        <Logo variant="tagline" />
+        <Logo variant="poweredBy" />
+        <Logo variant="poweredBy" tone="mono" />
+      </Row>
+    </Section>
   );
 }
 

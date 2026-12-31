@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { StyleSheet } from "react-native";
+import { Linking, StyleSheet } from "react-native";
 import {
   AccordionItem,
   Badge,
@@ -7,6 +7,7 @@ import {
   Checkbox,
   Dialog,
   IconButton,
+  Logo,
   Progress,
   Radio,
   RadioGroup,
@@ -182,6 +183,46 @@ describe("small pieces", () => {
     expect(
       screen.getByRole("progressbar", { name: "Uploading" }),
     ).toHaveAccessibilityValue({ now: 100, text: "100%" });
+  });
+});
+
+describe("Logo", () => {
+  it("opens the website of the brand", async () => {
+    const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+    await render(<Logo />);
+
+    await fireEvent.press(
+      screen.getByRole("link", { name: "Majornutcracker" }),
+    );
+
+    expect(openURL).toHaveBeenCalledWith("https://majornutcracker.com");
+    openURL.mockRestore();
+  });
+
+  it("does what the app says instead", async () => {
+    const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
+    const onPress = jest.fn();
+    await render(<Logo variant="isotype" onPress={onPress} />);
+
+    await fireEvent.press(screen.getByRole("link"));
+
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(openURL).not.toHaveBeenCalled();
+    openURL.mockRestore();
+  });
+
+  it("uses the version for the background", async () => {
+    await render(
+      <ThemeProvider mode="dark">
+        <Logo variant="poweredBy" tone="mono" />
+      </ThemeProvider>,
+    );
+
+    expect(
+      screen.getByTestId(/powerby\/logotipo-white-dark\.svg$/, {
+        includeHiddenElements: true,
+      }),
+    ).toBeTruthy();
   });
 });
 

@@ -1,6 +1,6 @@
 # Reference — `@majornutcracker/design-system-core`
 
-Complete API for tokens and theme helpers. For install and a minimal example, see [README.md](./README.md).
+Complete API for tokens, theme helpers and brand data. For install and a minimal example, see [README.md](./README.md).
 
 ## Package
 
@@ -181,6 +181,51 @@ createTheme({ radius: { md: 10 }, color: { accent: "#123456" } });
 New color overrides do not go through the contrast tests: check them.
 
 **Types:** `CreateThemeOptions`, `DeepPartial<T>`.
+
+## Brand
+
+### `brand`
+
+Public data of Majornutcracker, so no project writes it by hand.
+
+| Key       | Value                                              |
+| --------- | -------------------------------------------------- |
+| `name`    | `"Majornutcracker"`                                |
+| `tagline` | `"We crack complex problems"`                      |
+| `urls`    | `website`, `developers`, `cdn`, `github` and `npm` |
+| `emails`  | `contact`, `support`, `developers` and `social`    |
+
+```ts
+import { brand } from "@majornutcracker/design-system-core";
+
+brand.urls.developers; // "https://developer.majornutcracker.com"
+```
+
+Addresses have no slash at the end.
+
+### `getLogo(options?)`
+
+The official logos, served by the CDN. The React and React Native packages have a `Logo` component that uses it; call it directly for emails, metadata or a site without React.
+
+| Option    | Type                                                  | Default      | Description                                                |
+| --------- | ----------------------------------------------------- | ------------ | ---------------------------------------------------------- |
+| `variant` | `"logotype" \| "isotype" \| "tagline" \| "poweredBy"` | `"logotype"` | `poweredBy` signs, in the footer, what we build for others |
+| `tone`    | `"full" \| "mono"`                                    | `"full"`     | `mono` is a single ink. `tagline` only has `full`          |
+| `mode`    | `ThemeMode`                                           | `"light"`    | Scheme of the background the logo sits on                  |
+| `format`  | `"svg" \| "webp" \| "png"`                            | `"svg"`      | PNG is for emails                                          |
+
+It returns a `LogoAsset`: `src`, `label` (the alternative text), `width`, `height`, `defaultWidth` and `minWidth`. The files include the clear space around the logo.
+
+```ts
+import { getLogo, logoSize } from "@majornutcracker/design-system-core";
+
+const logo = getLogo({ variant: "poweredBy", mode: "dark", format: "png" });
+logoSize(logo, 200); // { width: 200, height: 67 }
+```
+
+`logoSize(asset, width?)` keeps the proportions and never goes below `minWidth`.
+
+**Types:** `Brand`, `LogoAsset`, `LogoFormat`, `LogoOptions`, `LogoStyle`, `LogoTone`, `LogoVariant`.
 
 ## CSS
 
