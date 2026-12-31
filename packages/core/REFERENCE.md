@@ -141,6 +141,7 @@ Multiples of 4: `spacing[4]` is `16`.
 | `success`, `warning`, `danger`                          | Status, in icons and text. Never as a background        |
 | `dangerFill`, `dangerFillHover`, `onDanger`             | Destructive button                                      |
 | `overlay`                                               | Veil behind dialogs                                     |
+| `scrim`                                                 | Shade between a picture and the text on it              |
 
 ### `Theme`
 
