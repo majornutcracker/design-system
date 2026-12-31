@@ -6,9 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
 ### Added
 
 - `Logo`: the official logos, for the current theme. It opens majornutcracker.com unless told otherwise.
+
+### Changed
+
+- Built on `@majornutcracker/design-system-core` 0.4.0.
 
 ## [0.3.0] - 2026-12-29
 
