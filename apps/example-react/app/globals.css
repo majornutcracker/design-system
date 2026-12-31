@@ -74,6 +74,32 @@ body {
   gap: var(--mn-space-6);
 }
 
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 480px;
+  border: 1px solid var(--mn-border);
+  border-radius: var(--mn-radius-xl);
+  overflow: hidden;
+}
+
+.layout__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--mn-space-6);
+  min-width: 0;
+  min-height: 0;
+  padding: var(--mn-space-4);
+  overflow: auto;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    flex-direction: row;
+  }
+}
+
 .swatch {
   height: 64px;
   border: 1px solid var(--mn-border);
@@ -90,4 +116,31 @@ body {
   .hero {
     padding-block: var(--mn-space-24);
   }
+}
+
+/* A picture with the lightest and the darkest areas at once */
+.cover {
+  position: relative;
+  display: flex;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: var(--mn-radius-lg);
+  background: repeating-linear-gradient(
+    115deg,
+    var(--mn-neutral-0) 0 48px,
+    var(--mn-violet-500) 48px 96px,
+    var(--mn-neutral-950) 96px 144px
+  );
+}
+
+/* Inside a box, instead of at the top of the window */
+.cover .cover__nav {
+  position: absolute;
+}
+
+.cover__copy {
+  width: 100%;
+  margin-top: auto;
+  padding: var(--mn-space-16) var(--mn-space-8) var(--mn-space-8);
+  background: linear-gradient(to top, var(--mn-scrim) 65%, transparent);
 }

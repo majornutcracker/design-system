@@ -74,3 +74,21 @@ it("closes with Escape and with a click outside", async () => {
   await userEvent.click(screen.getByText("Outside"));
   expect(screen.queryByRole("menu")).not.toBeInTheDocument();
 });
+
+it("can have links, which Space also follows", async () => {
+  const onSelect = vi.fn();
+  render(
+    <Menu label="Account" trigger={<Button>Account</Button>}>
+      <MenuItem href="#logout" onSelect={onSelect}>
+        Log out
+      </MenuItem>
+    </Menu>,
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Account" }));
+  expect(item("Log out")).toHaveAttribute("href", "#logout");
+
+  await userEvent.keyboard(" ");
+
+  expect(onSelect).toHaveBeenCalledOnce();
+  expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+});

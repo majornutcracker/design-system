@@ -1,0 +1,91 @@
+.mn-tiles {
+  display: grid;
+  grid-template-columns: var(
+    --mn-tiles-columns,
+    repeat(auto-fill, minmax(80px, 1fr))
+  );
+  gap: var(--mn-space-2);
+}
+
+.mn-tiles-section {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.mn-tiles-section__label {
+  display: block;
+  margin-bottom: var(--mn-space-1);
+  color: var(--mn-text-tertiary);
+  font: var(--mn-type-caption);
+}
+
+.mn-tile {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  color: var(--mn-text);
+  font: var(--mn-type-caption);
+  cursor: pointer;
+}
+
+/* The gap between the ring and the picture tells the ring from the picture. */
+.mn-tile__face {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--mn-space-1);
+  min-width: 0;
+  min-height: var(--mn-target-min);
+  padding: var(--mn-space-1);
+  border: 2px solid transparent;
+  border-radius: var(--mn-radius-md);
+  text-align: center;
+}
+
+.mn-tile__image {
+  display: block;
+  width: 100%;
+  border-radius: var(--mn-radius-sm);
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.mn-tile__label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.mn-tile:hover > .mn-tile__face {
+  background: var(--mn-surface-hover);
+}
+
+.mn-tile > :checked + .mn-tile__face {
+  border-color: var(--mn-accent);
+  background: var(--mn-accent-subtle);
+}
+
+.mn-tile > :focus-visible + .mn-tile__face {
+  outline: var(--mn-focus-width) solid var(--mn-focus);
+  outline-offset: var(--mn-focus-offset);
+}
+
+.mn-tile > :disabled {
+  cursor: not-allowed;
+}
+
+.mn-tile > :disabled + .mn-tile__face {
+  background: transparent;
+  color: var(--mn-text-disabled);
+}
+
+.mn-tile > :disabled + .mn-tile__face > .mn-tile__image {
+  opacity: 0.4;
+}
+
+@media (forced-colors: active) {
+  .mn-tile > :checked + .mn-tile__face {
+    border-color: Highlight;
+  }
+}

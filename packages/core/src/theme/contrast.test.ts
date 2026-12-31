@@ -25,6 +25,21 @@ function contrastRatio(first: string, second: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+/** The `rgba()` color on top of an opaque one, as `#RRGGBB`. */
+function blend(rgba: string, background: string): string {
+  const [red, green, blue, alpha] = rgba.match(/[\d.]+/g)!.map(Number);
+
+  return [red, green, blue].reduce((hex, value, index) => {
+    const behind = Number.parseInt(
+      background.slice(1 + index * 2, 3 + index * 2),
+      16,
+    );
+    const mixed = Math.round(value * alpha + behind * (1 - alpha));
+
+    return hex + mixed.toString(16).padStart(2, "0");
+  }, "#");
+}
+
 const AA_TEXT = 4.5;
 const AA_NON_TEXT = 3;
 
@@ -75,4 +90,17 @@ describe.each([
       contrastRatio(colors[foreground], colors[background]),
     ).toBeGreaterThanOrEqual(minimum);
   });
+
+  it.each(["#FFFFFF", "#000000"])(
+    "text reads on the scrim over a %s picture",
+    (picture) => {
+      const background = blend(colors.scrim, picture);
+
+      for (const role of ["text", "textSecondary"] as const) {
+        expect(contrastRatio(colors[role], background)).toBeGreaterThanOrEqual(
+          AA_TEXT,
+        );
+      }
+    },
+  );
 });

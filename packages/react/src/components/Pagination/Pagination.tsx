@@ -4,6 +4,7 @@ import type {
   MouseEvent,
   ReactNode,
 } from "react";
+import { useLabels } from "../../theme/labels";
 import { cx } from "../../utils/cx";
 import { Icon } from "../Icon/Icon";
 import { pageRange } from "./pageRange";
@@ -32,12 +33,13 @@ export function Pagination({
   getHref,
   onPageChange,
   as: LinkComponent = "a",
-  label = "Pagination",
-  previousLabel = "Previous page",
-  nextLabel = "Next page",
+  label,
+  previousLabel,
+  nextLabel,
   className,
   ...rest
 }: PaginationProps) {
+  const labels = useLabels();
   const renderPage = (
     target: number,
     content: ReactNode,
@@ -75,10 +77,18 @@ export function Pagination({
   };
 
   return (
-    <nav aria-label={label} className={className} {...rest}>
+    <nav
+      aria-label={label ?? labels.pagination}
+      className={className}
+      {...rest}
+    >
       <ul className="mn-pages" role="list">
         <li>
-          {renderPage(page - 1, <Icon name="chevronLeft" />, previousLabel)}
+          {renderPage(
+            page - 1,
+            <Icon name="chevronLeft" />,
+            previousLabel ?? labels.previousPage,
+          )}
         </li>
         {pageRange(page, pageCount).map((item, index) => (
           <li
@@ -92,7 +102,13 @@ export function Pagination({
             )}
           </li>
         ))}
-        <li>{renderPage(page + 1, <Icon name="chevronRight" />, nextLabel)}</li>
+        <li>
+          {renderPage(
+            page + 1,
+            <Icon name="chevronRight" />,
+            nextLabel ?? labels.nextPage,
+          )}
+        </li>
       </ul>
     </nav>
   );

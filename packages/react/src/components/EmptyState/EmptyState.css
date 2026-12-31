@@ -10,6 +10,11 @@
   text-align: center;
 }
 
+.mn-empty--sm {
+  gap: var(--mn-space-2);
+  padding: var(--mn-space-6) var(--mn-space-4);
+}
+
 .mn-empty__icon {
   color: var(--mn-text-tertiary);
 }

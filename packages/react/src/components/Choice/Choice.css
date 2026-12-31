@@ -7,6 +7,50 @@
   cursor: pointer;
 }
 
+.mn-choice--sm {
+  gap: var(--mn-space-2);
+  font: var(--mn-type-body-sm);
+}
+
+.mn-choice--card,
+.mn-choice--row {
+  display: flex;
+  padding: var(--mn-space-3) var(--mn-space-4);
+  border: var(--mn-border-width) solid transparent;
+  border-radius: var(--mn-radius-lg);
+}
+
+.mn-choice--card {
+  border-color: var(--mn-border);
+}
+
+.mn-choice--sm.mn-choice--card,
+.mn-choice--sm.mn-choice--row {
+  padding: var(--mn-space-2) var(--mn-space-3);
+  border-radius: var(--mn-radius-md);
+}
+
+.mn-choice--card:hover {
+  border-color: var(--mn-border-control);
+}
+
+.mn-choice--row:hover {
+  background: var(--mn-surface-hover);
+}
+
+.mn-choice--card.mn-choice--checked,
+.mn-choice--row.mn-choice--checked {
+  background: var(--mn-accent-subtle);
+}
+
+.mn-choice--card.mn-choice--checked {
+  border-color: var(--mn-accent);
+}
+
+.mn-choice--checked:not(.mn-choice--disabled) .mn-choice__help {
+  color: var(--mn-text-secondary);
+}
+
 .mn-choice--disabled {
   color: var(--mn-text-disabled);
   cursor: not-allowed;
@@ -31,6 +75,16 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--mn-space-3);
+}
+
+.mn-choice-list--card,
+.mn-choice-list--row {
+  align-items: stretch;
+  gap: var(--mn-space-2);
+}
+
+.mn-choice-list--row {
+  gap: 2px;
 }
 
 .mn-check {
@@ -113,6 +167,32 @@
   transform: none;
 }
 
+/* The marks of the 16 px box. */
+.mn-check--sm {
+  width: 16px;
+  height: 16px;
+}
+
+.mn-check--sm:checked::after {
+  top: 1px;
+  left: 4px;
+  width: 4px;
+  height: 8px;
+}
+
+.mn-check--sm:indeterminate::after {
+  top: 6px;
+  left: 3px;
+  width: 8px;
+}
+
+.mn-check--sm.mn-check--radio:checked::after {
+  top: 3px;
+  left: 3px;
+  width: 8px;
+  height: 8px;
+}
+
 .mn-check:disabled {
   border-color: var(--mn-border);
   background: var(--mn-surface-hover);
@@ -158,6 +238,20 @@
 
 .mn-switch:checked::after {
   transform: translateX(16px);
+}
+
+.mn-switch--sm {
+  width: 32px;
+  height: 20px;
+}
+
+.mn-switch--sm::after {
+  width: 14px;
+  height: 14px;
+}
+
+.mn-switch--sm:checked::after {
+  transform: translateX(12px);
 }
 
 .mn-switch:disabled {

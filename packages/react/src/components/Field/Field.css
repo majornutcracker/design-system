@@ -7,7 +7,15 @@
   border: 0;
 }
 
+.mn-field__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--mn-space-2);
+}
+
 .mn-field__label {
+  min-width: 0;
   margin-bottom: var(--mn-space-2);
   padding: 0;
   color: var(--mn-text);
@@ -17,6 +25,19 @@
 .mn-field__optional {
   color: var(--mn-text-tertiary);
   font-weight: 400;
+}
+
+.mn-field__count {
+  flex: none;
+  margin: 0 0 var(--mn-space-2) auto;
+  color: var(--mn-text-tertiary);
+  font: var(--mn-type-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.mn-field__count--over {
+  color: var(--mn-danger);
+  font-weight: 600;
 }
 
 .mn-field__help,
@@ -70,6 +91,17 @@
   }
 }
 
+.mn-input--ghost {
+  border-color: transparent;
+  background: transparent;
+  font: var(--mn-type-label);
+}
+
+.mn-input--ghost:not(:focus):hover {
+  border-color: transparent;
+  background: var(--mn-surface-hover);
+}
+
 .mn-input--multiline {
   height: auto;
   min-height: 96px;
@@ -77,12 +109,21 @@
   resize: vertical;
 }
 
+.mn-input--multiline.mn-input--sm {
+  padding-block: 5px;
+}
+
+.mn-input--auto-grow {
+  min-height: 0;
+  resize: none;
+}
+
 .mn-input::placeholder {
   color: var(--mn-text-tertiary);
   opacity: 1;
 }
 
-.mn-input:hover {
+.mn-input:not(.mn-input--ghost):hover {
   border-color: var(--mn-text);
 }
 
@@ -139,16 +180,49 @@
   padding-left: 40px;
 }
 
-.mn-input-wrap--end > .mn-icon {
+.mn-input-wrap > .mn-input__end-icon {
   right: var(--mn-space-3);
+}
+
+.mn-input__clear {
+  position: absolute;
+  top: 50%;
+  right: var(--mn-space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--mn-radius-sm);
+  background: transparent;
+  color: var(--mn-text-tertiary);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.mn-input__clear:hover {
+  background: var(--mn-surface-hover);
+  color: var(--mn-text);
+}
+
+/* The browser draws its own next to ours. */
+.mn-input-wrap--end > .mn-input::-webkit-search-cancel-button {
+  appearance: none;
 }
 
 .mn-input-wrap--end > .mn-input {
   padding-right: 40px;
+}
+
+.mn-input--select {
+  text-overflow: ellipsis;
   appearance: none;
   cursor: pointer;
 }
 
-.mn-input-wrap--end > .mn-input:disabled {
+.mn-input--select:disabled {
   cursor: not-allowed;
 }

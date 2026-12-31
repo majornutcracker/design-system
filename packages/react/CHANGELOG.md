@@ -9,6 +9,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ### Added
 
 - `Logo`: the official logos, for the current theme. It links to majornutcracker.com unless told otherwise.
+- Actions and forms: `FileButton`, `SegmentedControl` and `OptionTileGroup`.
+- Content: `CollapsibleList` and `SelectableList`.
+- Navigation: `SidePanel`.
+- Feedback and overlays: `Popover` and `InfoTip`.
+- `NavBar`: `variant="overlay"`, for a full-screen picture or scene.
+- `Progress`: without `value` the bar moves on its own; `decorative` hides it from screen readers.
+- `FieldError`: the error of a field, for controls of your own.
+- `ThemeProvider`: `labels` translates once every text the components bring.
+- `Button`: variants `dangerOutline` and `dashed`, `wrap` and `flush`. `IconButton`: `pressed`.
+- `TextField`, `TextArea`, `Select` and `RadioGroup`: `hideLabel`. `TextField`: `endIcon`, `onClear` and `maxCount`. `TextArea`: `size`, `autoGrow` and `maxCount`. `Select`: `variant="ghost"`.
+- `Checkbox`, `Switch` and `RadioGroup`: `size="sm"`. `RadioGroup`: `variant` `card` and `row`.
+- `Dialog`: `dismissible`, `size`, `fullScreenOnMobile` and `bodyTone`.
+- `Alert`: `variant="banner"` and `onClose`. `MenuItem`: `href` and `endIcon`. `TabList`: `variant="bar"`. `TabPanel`: `flush`. `Avatar`: `decorative`. `EmptyState`: `size="sm"`.
+
+### Changed
+
+- `Dialog`: the title and the actions stay in view while the content scrolls.
+- `Button` and `Badge` cut a text that does not fit with "…" instead of overflowing.
+- `NavBar` does not fold a single link into a menu, unless there is an `action`.
+- Selected text is violet inside `ThemeProvider`.
+- Small buttons take 40 px of touch on touch screens.
+- `Tooltip` no longer shows after a click, only on hover and keyboard focus.
+
+### Fixed
+
+- `Tooltip` and `Menu` stay inside the screen, and no container with scroll cuts them.
+- A closed `TabPanel` stays hidden even if a class sets its `display`.
 
 ## [0.3.0] - 2026-12-29
 

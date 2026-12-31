@@ -66,9 +66,16 @@ export type TabListProps = Omit<
 > & {
   /** Accessible name of the group. */
   label: string;
+  /** `bar` goes inside a toolbar: no line below and closer together. */
+  variant?: "line" | "bar";
 };
 
-export function TabList({ label, className, ...rest }: TabListProps) {
+export function TabList({
+  label,
+  variant = "line",
+  className,
+  ...rest
+}: TabListProps) {
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const tabs = event.currentTarget.querySelectorAll<HTMLElement>(
       '[role="tab"]:not(:disabled)',
@@ -88,7 +95,7 @@ export function TabList({ label, className, ...rest }: TabListProps) {
     <div
       role="tablist"
       aria-label={label}
-      className={cx("mn-tabs", className)}
+      className={cx("mn-tabs", variant === "bar" && "mn-tabs--bar", className)}
       onKeyDown={handleKeyDown}
       {...rest}
     />
@@ -123,11 +130,14 @@ export function Tab({ value, className, onClick, ...rest }: TabProps) {
 
 export type TabPanelProps = ComponentPropsWithoutRef<"div"> & {
   value: string;
+  /** Without the space above, for a panel that fills its container. */
+  flush?: boolean;
 };
 
 /** Its content exists only while the tab is open. */
 export function TabPanel({
   value,
+  flush = false,
   className,
   children,
   ...rest
@@ -142,7 +152,7 @@ export function TabPanel({
       aria-labelledby={`${tabs.baseId}-tab-${value}`}
       tabIndex={0}
       hidden={!selected}
-      className={cx("mn-tab-panel", className)}
+      className={cx("mn-tab-panel", flush && "mn-tab-panel--flush", className)}
       {...rest}
     >
       {selected && children}

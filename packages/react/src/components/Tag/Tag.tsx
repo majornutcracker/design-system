@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { useLabels, withName } from "../../theme/labels";
 import { cx } from "../../utils/cx";
 import { Icon } from "../Icon/Icon";
 
@@ -13,10 +14,12 @@ export type TagProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
 export function Tag({
   children,
   onRemove,
-  removeLabel = `Remove ${children}`,
+  removeLabel,
   className,
   ...rest
 }: TagProps) {
+  const labels = useLabels();
+
   return (
     <span
       className={cx("mn-tag", onRemove && "mn-tag--removable", className)}
@@ -27,7 +30,7 @@ export function Tag({
         <button
           type="button"
           className="mn-tag__remove"
-          aria-label={removeLabel}
+          aria-label={removeLabel ?? withName(labels.remove, children)}
           onClick={onRemove}
         >
           <Icon name="x" size="sm" />

@@ -4,6 +4,11 @@
   border-bottom: var(--mn-border-width) solid var(--mn-border);
 }
 
+.mn-tabs--bar {
+  gap: var(--mn-space-4);
+  border-bottom: 0;
+}
+
 .mn-tab {
   position: relative;
   flex: none;
@@ -39,6 +44,10 @@
 
 .mn-tab-panel {
   padding-top: var(--mn-space-4);
+}
+
+.mn-tab-panel--flush {
+  padding-top: 0;
 }
 
 @media (forced-colors: active) {

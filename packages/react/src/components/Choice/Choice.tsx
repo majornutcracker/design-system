@@ -6,35 +6,53 @@ import {
   useId,
   useMemo,
   useRef,
-  type ChangeEvent,
   type ComponentPropsWithoutRef,
   type ReactNode,
 } from "react";
 import { cx } from "../../utils/cx";
-import { useControllableState } from "../../utils/useControllableState";
-import { FieldMessage, type FieldProps } from "../Field/FieldShell";
+import { useMergedRef } from "../../utils/useMergedRef";
+import { RadioField, useRadioInput, type RadioFieldProps } from "./radio";
+
+export type ChoiceSize = "sm" | "md";
+export type ChoiceVariant = "plain" | "card" | "row";
+
+const RadioStyleContext = createContext<{
+  size: ChoiceSize;
+  variant: ChoiceVariant;
+}>({ size: "md", variant: "plain" });
 
 type ChoiceLabelProps = {
   label: ReactNode;
   help?: ReactNode;
 };
 
-type ChoiceShellProps = ChoiceLabelProps & {
-  id?: string;
-  disabled?: boolean;
-  className?: string;
-  children: (control: {
-    id: string;
-    "aria-labelledby": string;
-    "aria-describedby": string | undefined;
-  }) => ReactNode;
+type ChoiceSizeProps = {
+  /** `sm` for tight spaces: 14 px text. */
+  size?: ChoiceSize;
 };
+
+type ChoiceShellProps = ChoiceLabelProps &
+  ChoiceSizeProps & {
+    variant?: ChoiceVariant;
+    checked?: boolean;
+    id?: string;
+    disabled?: boolean;
+    className?: string;
+    children: (control: {
+      id: string;
+      "aria-labelledby": string;
+      "aria-describedby": string | undefined;
+    }) => ReactNode;
+  };
 
 /** The whole row is the touch target, not only the box. */
 function ChoiceShell({
   id,
   label,
   help,
+  size = "md",
+  variant = "plain",
+  checked = false,
   disabled = false,
   className,
   children,
@@ -45,7 +63,14 @@ function ChoiceShell({
   return (
     <label
       htmlFor={controlId}
-      className={cx("mn-choice", disabled && "mn-choice--disabled", className)}
+      className={cx(
+        "mn-choice",
+        size === "sm" && "mn-choice--sm",
+        variant !== "plain" && `mn-choice--${variant}`,
+        checked && "mn-choice--checked",
+        disabled && "mn-choice--disabled",
+        className,
+      )}
     >
       {children({
         id: controlId,
@@ -70,17 +95,28 @@ type NativeInputProps = Omit<
 >;
 
 export type CheckboxProps = NativeInputProps &
-  ChoiceLabelProps & {
+  ChoiceLabelProps &
+  ChoiceSizeProps & {
     /** Some, but not all, of the items it groups are checked. */
     indeterminate?: boolean;
   };
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   function Checkbox(
-    { id, label, help, indeterminate = false, className, disabled, ...rest },
+    {
+      id,
+      label,
+      help,
+      size = "md",
+      indeterminate = false,
+      className,
+      disabled,
+      ...rest
+    },
     forwardedRef,
   ) {
-    const inputRef = useRef<HTMLInputElement | null>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
+    const ref = useMergedRef(inputRef, forwardedRef);
 
     // There is no HTML attribute for this state.
     useEffect(() => {
@@ -90,19 +126,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     }, [indeterminate]);
 
     return (
-      <ChoiceShell {...{ id, label, help, disabled, className }}>
+      <ChoiceShell {...{ id, label, help, size, disabled, className }}>
         {(control) => (
           <input
-            ref={(node) => {
-              inputRef.current = node;
-              if (typeof forwardedRef === "function") {
-                forwardedRef(node);
-              } else if (forwardedRef) {
-                forwardedRef.current = node;
-              }
-            }}
+            ref={ref}
             type="checkbox"
-            className="mn-check"
+            className={cx("mn-check", size === "sm" && "mn-check--sm")}
             disabled={disabled}
             {...rest}
             {...control}
@@ -113,21 +142,21 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   },
 );
 
-export type SwitchProps = NativeInputProps & ChoiceLabelProps;
+export type SwitchProps = NativeInputProps & ChoiceLabelProps & ChoiceSizeProps;
 
 /** Turns something on or off right away, with no save button. */
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
-  { id, label, help, className, disabled, ...rest },
+  { id, label, help, size = "md", className, disabled, ...rest },
   ref,
 ) {
   return (
-    <ChoiceShell {...{ id, label, help, disabled, className }}>
+    <ChoiceShell {...{ id, label, help, size, disabled, className }}>
       {(control) => (
         <input
           ref={ref}
           type="checkbox"
           role="switch"
-          className="mn-switch"
+          className={cx("mn-switch", size === "sm" && "mn-switch--sm")}
           disabled={disabled}
           {...rest}
           {...control}
@@ -137,83 +166,33 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   );
 });
 
-type RadioGroupContextValue = {
-  name: string;
-  value: string | null;
-  disabled: boolean;
-  select: (value: string) => void;
+export type RadioGroupProps = RadioFieldProps & {
+  size?: ChoiceSize;
+  /** `card` and `row` take the full width and can be pressed anywhere. */
+  variant?: ChoiceVariant;
 };
-
-const RadioGroupContext = createContext<RadioGroupContextValue | null>(null);
-
-export type RadioGroupProps = Omit<
-  ComponentPropsWithoutRef<"fieldset">,
-  "onChange" | "defaultValue"
-> &
-  FieldProps & {
-    name?: string;
-    value?: string | null;
-    defaultValue?: string | null;
-    onValueChange?: (value: string) => void;
-  };
 
 /** One option among a few, all in view. */
 export function RadioGroup({
-  label,
-  help,
-  error,
-  optional = false,
-  optionalLabel = "(optional)",
-  name,
-  value,
-  defaultValue = null,
-  onValueChange,
-  disabled = false,
-  className,
+  size = "md",
+  variant = "plain",
   children,
   ...rest
 }: RadioGroupProps) {
-  const id = useId();
-  const messageId = `${id}-message`;
-  const [selected, setSelected] = useControllableState<string | null>({
-    value,
-    defaultValue,
-    onChange: (next) => {
-      if (next !== null) {
-        onValueChange?.(next);
-      }
-    },
-  });
-  const context = useMemo(
-    () => ({
-      name: name ?? id,
-      value: selected,
-      disabled,
-      select: setSelected,
-    }),
-    [name, id, selected, disabled, setSelected],
-  );
+  const style = useMemo(() => ({ size, variant }), [size, variant]);
 
   return (
-    <fieldset
-      role="radiogroup"
-      className={cx("mn-field", className)}
-      disabled={disabled}
-      aria-describedby={error || help ? messageId : undefined}
-      aria-invalid={error ? true : undefined}
-      {...rest}
-    >
-      <legend className="mn-field__label">
-        {label}
-        {optional && (
-          <span className="mn-field__optional"> {optionalLabel}</span>
+    <RadioStyleContext.Provider value={style}>
+      <RadioField
+        listClassName={cx(
+          "mn-choice-list",
+          variant !== "plain" && `mn-choice-list--${variant}`,
         )}
-      </legend>
-      <RadioGroupContext.Provider value={context}>
-        <div className="mn-choice-list">{children}</div>
-      </RadioGroupContext.Provider>
-      <FieldMessage id={messageId} help={help} error={error} />
-    </fieldset>
+        {...rest}
+      >
+        {children}
+      </RadioField>
+    </RadioStyleContext.Provider>
   );
 }
 
@@ -230,29 +209,23 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
   { id, label, help, value, className, disabled, onChange, ...rest },
   ref,
 ) {
-  const group = useContext(RadioGroupContext);
-
-  if (!group) {
-    throw new Error("Radio must be used inside a RadioGroup.");
-  }
-
-  const isDisabled = disabled ?? group.disabled;
+  const input = useRadioInput("Radio", { value, disabled, onChange });
+  const { size, variant } = useContext(RadioStyleContext);
 
   return (
-    <ChoiceShell {...{ id, label, help, className }} disabled={isDisabled}>
+    <ChoiceShell
+      {...{ id, label, help, className, size, variant }}
+      disabled={input.disabled}
+      checked={input.checked}
+    >
       {(control) => (
         <input
           ref={ref}
-          type="radio"
-          className="mn-check mn-check--radio"
-          name={group.name}
-          value={value}
-          checked={group.value === value}
-          disabled={isDisabled}
-          onChange={(event: ChangeEvent<HTMLInputElement>) => {
-            onChange?.(event);
-            group.select(value);
-          }}
+          className={cx(
+            "mn-check mn-check--radio",
+            size === "sm" && "mn-check--sm",
+          )}
+          {...input}
           {...rest}
           {...control}
         />

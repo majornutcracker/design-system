@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 - `brand`: name, tagline, public addresses and emails of Majornutcracker.
 - `getLogo` and `logoSize`: address in the CDN, alternative text and size of every official logo.
+- Color `scrim` (`--mn-scrim`): shade between a picture and the text on it. `text` and `textSecondary` keep AA contrast over any picture.
 
 ## [0.3.0] - 2026-12-29
 

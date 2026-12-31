@@ -35,6 +35,28 @@
   transition: width var(--mn-duration-base) var(--mn-ease-standard);
 }
 
+.mn-progress__bar--unknown {
+  width: 40%;
+  animation: mn-progress 2400ms ease-in-out infinite;
+}
+
+@keyframes mn-progress {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* A still bar in view, instead of one stopped out of it. */
+@media (prefers-reduced-motion: reduce) {
+  .mn-progress__bar--unknown {
+    animation: none;
+  }
+}
+
 @media (forced-colors: active) {
   .mn-progress__track {
     border: 1px solid;

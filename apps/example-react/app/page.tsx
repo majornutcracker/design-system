@@ -15,10 +15,14 @@ import {
   Card,
   CardLink,
   Checkbox,
+  CollapsibleItem,
+  CollapsibleList,
   CORE_VERSION,
   Dialog,
   EmptyState,
+  FileButton,
   IconButton,
+  InfoTip,
   Link,
   List,
   ListItem,
@@ -28,11 +32,19 @@ import {
   MenuSeparator,
   NavBar,
   NavLink,
+  OptionTile,
+  OptionTileGroup,
   Pagination,
+  Popover,
   Progress,
   Radio,
   RadioGroup,
+  Segment,
+  SegmentedControl,
   Select,
+  SelectableItem,
+  SelectableList,
+  SidePanel,
   Skeleton,
   Spinner,
   Switch,
@@ -214,6 +226,8 @@ function Foundations() {
 
 function Actions() {
   const [saving, setSaving] = useState(false);
+  const [grid, setGrid] = useState(true);
+  const [files, setFiles] = useState<string[]>([]);
 
   return (
     <Section id="actions" title="Buttons">
@@ -231,6 +245,12 @@ function Actions() {
           </Button>
           <Button variant="danger" disabled={disabled}>
             Danger
+          </Button>
+          <Button variant="dangerOutline" disabled={disabled}>
+            Remove
+          </Button>
+          <Button variant="dashed" disabled={disabled}>
+            Add one more
           </Button>
         </div>
       ))}
@@ -254,6 +274,23 @@ function Actions() {
             <SearchIcon />
           </IconButton>
         </Tooltip>
+        <Tooltip content="Grid">
+          <IconButton
+            label="Grid"
+            variant="secondary"
+            pressed={grid}
+            onClick={() => setGrid(!grid)}
+          >
+            <DotsIcon />
+          </IconButton>
+        </Tooltip>
+        <FileButton
+          multiple
+          startIcon={<PlusIcon />}
+          onFiles={(chosen) => setFiles(chosen.map(({ name }) => name))}
+        >
+          {files.length ? files.join(", ") : "Add files"}
+        </FileButton>
       </div>
     </Section>
   );
@@ -296,6 +333,8 @@ function Forms() {
         label="Message"
         optional
         placeholder="Tell us which problem you want to solve"
+        autoGrow
+        maxCount={240}
       />
       <div className="grid">
         <div className="stack">
@@ -318,6 +357,33 @@ function Forms() {
           <Switch label="Weekly summary" />
           <Switch label="Disabled" disabled />
         </div>
+      </div>
+      <div className="grid">
+        <div className="stack">
+          <SegmentedControl
+            label="View"
+            info="Only changes what you see."
+            defaultValue="week"
+          >
+            <Segment value="week" label="Week" />
+            <Segment value="month" label="Month" mark="With events" />
+            <Segment value="year" label="Year" />
+          </SegmentedControl>
+          <SegmentedControl label="Small" size="sm" block defaultValue="all">
+            <Segment value="all" label="All" />
+            <Segment value="open" label="Open" />
+            <Segment value="closed" label="Closed" />
+          </SegmentedControl>
+        </div>
+        <RadioGroup label="Delivery" variant="card" defaultValue="home">
+          <Radio value="home" label="At home" help="In two days." />
+          <Radio value="store" label="In the store" help="Tomorrow." />
+        </RadioGroup>
+        <OptionTileGroup label="Icon" columns={3} defaultValue="folder">
+          <OptionTile value="folder" label="Folder" icon={<FolderIcon />} />
+          <OptionTile value="search" label="Search" icon={<SearchIcon />} />
+          <OptionTile value="copy" label="Copy" icon={<CopyIcon />} />
+        </OptionTileGroup>
       </div>
     </Section>
   );
@@ -406,8 +472,19 @@ function SmallPieces() {
   );
 }
 
+const projects = [
+  { name: "Brand", files: 12, open: true },
+  { name: "Documentation", files: 8, open: true },
+  { name: "Website", files: 24, open: false },
+];
+
 function Navigation() {
   const [page, setPage] = useState(5);
+  const [filtering, setFiltering] = useState(true);
+  const [status, setStatus] = useState("all");
+  const shown = projects.filter(
+    ({ open }) => status === "all" || open === (status === "open"),
+  );
 
   return (
     <Section id="navigation" title="Navigation">
@@ -432,6 +509,66 @@ function Navigation() {
         </Tabs>
       </div>
       <Pagination page={page} pageCount={12} onPageChange={setPage} />
+      <div className="layout">
+        <div className="layout__main">
+          <div className="row">
+            <Text variant="headingMd" as="h3">
+              Projects
+            </Text>
+            <Button
+              size="sm"
+              variant="secondary"
+              aria-expanded={filtering}
+              onClick={() => setFiltering(!filtering)}
+            >
+              Filters
+            </Button>
+          </div>
+          <List>
+            {shown.map(({ name, files }) => (
+              <ListItem
+                key={name}
+                icon={<FolderIcon />}
+                meta={`${files} files`}
+              >
+                {name}
+              </ListItem>
+            ))}
+          </List>
+        </div>
+        {filtering && (
+          <SidePanel
+            label="Filters"
+            onClose={() => setFiltering(false)}
+            footer={
+              <Button
+                block
+                size="sm"
+                variant="secondary"
+                onClick={() => setStatus("all")}
+              >
+                Clear filters
+              </Button>
+            }
+          >
+            <div className="stack">
+              <SegmentedControl
+                label="Status"
+                size="sm"
+                block
+                value={status}
+                onValueChange={setStatus}
+              >
+                <Segment value="all" label="All" />
+                <Segment value="open" label="Open" />
+                <Segment value="closed" label="Closed" />
+              </SegmentedControl>
+              <Checkbox size="sm" label="Shared with me" />
+              <Checkbox size="sm" label="With comments" />
+            </div>
+          </SidePanel>
+        )}
+      </div>
     </Section>
   );
 }
@@ -442,6 +579,9 @@ function Feedback() {
   return (
     <Section id="feedback" title="Feedback">
       <div className="stack">
+        <Alert variant="banner" onClose={() => {}}>
+          There is maintenance on Saturday from 8 to 9.
+        </Alert>
         <Alert title="There is a new version">
           Update when it suits you; nothing stops working.
         </Alert>
@@ -479,6 +619,21 @@ function Feedback() {
         <Spinner size="lg" />
       </div>
       <Progress label="Uploading files" value={64} />
+      <Progress label="Publishing" />
+      <div className="cover">
+        <NavBar
+          variant="overlay"
+          className="cover__nav"
+          label="Cover"
+          brand={<Logo variant="isotype" />}
+        >
+          <NavLink href="#feedback">Developers</NavLink>
+        </NavBar>
+        <div className="cover__copy">
+          <Text variant="headingLg">Text over a picture</Text>
+          <Text tone="secondary">The scrim keeps it readable.</Text>
+        </div>
+      </div>
       <div className="grid">
         <div className="stack">
           <Skeleton width="40%" height={24} />
@@ -500,12 +655,17 @@ function Feedback() {
 
 function Overlays() {
   const [confirming, setConfirming] = useState(false);
+  const [choosing, setChoosing] = useState(false);
+  const [chosen, setChosen] = useState(0);
 
   return (
-    <Section id="overlays" title="Dialog, menu and tooltip">
+    <Section id="overlays" title="Dialog, menu, popover and tooltip">
       <div className="row">
         <Button variant="secondary" onClick={() => setConfirming(true)}>
           Delete project
+        </Button>
+        <Button variant="secondary" onClick={() => setChoosing(true)}>
+          Choose a project
         </Button>
         <Menu
           label="Project options"
@@ -518,6 +678,13 @@ function Overlays() {
           <MenuItem>Edit</MenuItem>
           <MenuItem>Duplicate</MenuItem>
           <MenuItem disabled>Move</MenuItem>
+          <MenuItem
+            href="https://github.com/majornutcracker/design-system"
+            target="_blank"
+            endIcon={<ArrowRightIcon />}
+          >
+            Source
+          </MenuItem>
           <MenuSeparator />
           <MenuItem tone="danger" onSelect={() => setConfirming(true)}>
             Delete
@@ -528,6 +695,33 @@ function Overlays() {
             <CopyIcon />
           </IconButton>
         </Tooltip>
+        <Popover
+          label="Notices"
+          trigger={<Button variant="ghost">2 notices</Button>}
+        >
+          {({ close }) => (
+            <SelectableList>
+              <SelectableItem
+                title="Brand"
+                description="5 minutes ago"
+                arrow
+                onClick={close}
+              />
+              <SelectableItem
+                title="Documentation"
+                error="1 file was not uploaded"
+                arrow
+                onClick={close}
+              />
+            </SelectableList>
+          )}
+        </Popover>
+        <Text variant="bodySm" tone="secondary">
+          Visible for everyone
+          <InfoTip about="Visible for everyone">
+            Whoever has the address can open it.
+          </InfoTip>
+        </Text>
       </div>
       <Dialog
         open={confirming}
@@ -546,6 +740,34 @@ function Overlays() {
       >
         Its files and comments are deleted too. This cannot be undone.
       </Dialog>
+      <Dialog
+        open={choosing}
+        dismissible={false}
+        size="lg"
+        bodyTone="primary"
+        fullScreenOnMobile
+        title="Choose a project"
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setChoosing(false)}>
+              Create another
+            </Button>
+            <Button onClick={() => setChoosing(false)}>Continue</Button>
+          </>
+        }
+      >
+        <SelectableList>
+          {Array.from({ length: 14 }, (_, index) => (
+            <SelectableItem
+              key={index}
+              title={`Project ${index + 1}`}
+              description={`${index + 2} files`}
+              current={index === chosen}
+              onClick={() => setChosen(index)}
+            />
+          ))}
+        </SelectableList>
+      </Dialog>
     </Section>
   );
 }
@@ -556,9 +778,14 @@ const packages = [
   { name: "design-system-react-native", platform: "iOS and Android" },
 ];
 
+const channels = ["Email", "Phone"];
+
 function Data() {
+  const [open, setOpen] = useState<string | null>("Email");
+  const [current, setCurrent] = useState("Brand");
+
   return (
-    <Section id="data" title="Table, list and accordion">
+    <Section id="data" title="Table, lists and accordion">
       <Table label="Packages">
         <thead>
           <tr>
@@ -598,6 +825,46 @@ function Data() {
           A useful, clear solution, ready to use and documented.
         </AccordionItem>
       </Accordion>
+      <div className="grid">
+        <CollapsibleList>
+          {channels.map((name) => (
+            <CollapsibleItem
+              key={name}
+              title={name}
+              summary="Once a day"
+              error={name === "Phone" && "Add a number"}
+              open={open === name}
+              onOpenChange={(isOpen) => setOpen(isOpen ? name : null)}
+              actions={
+                <IconButton size="sm" label={`Options of ${name}`}>
+                  <DotsIcon />
+                </IconButton>
+              }
+            >
+              <RadioGroup
+                label={`Notices by ${name.toLowerCase()}`}
+                size="sm"
+                defaultValue="day"
+              >
+                <Radio value="day" label="Once a day" />
+                <Radio value="now" label="Right away" />
+              </RadioGroup>
+            </CollapsibleItem>
+          ))}
+        </CollapsibleList>
+        <SelectableList>
+          {projects.map(({ name, files, open: isOpen }) => (
+            <SelectableItem
+              key={name}
+              title={name}
+              description={`${files} files`}
+              end={isOpen && <Badge tone="success">Open</Badge>}
+              current={current === name}
+              onClick={() => setCurrent(name)}
+            />
+          ))}
+        </SelectableList>
+      </div>
     </Section>
   );
 }

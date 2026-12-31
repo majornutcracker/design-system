@@ -16,6 +16,7 @@ import {
   type ThemeMode,
 } from "@majornutcracker/design-system-core";
 import { cx } from "../utils/cx";
+import { LabelsContext, useLabels, type Labels } from "./labels";
 
 const ThemeContext = createContext<Theme>(defaultTheme);
 
@@ -24,6 +25,8 @@ export type ThemeProviderProps = ComponentPropsWithoutRef<"div"> & {
   mode?: ThemeMode;
   /** Overrides on top of the light or dark theme. */
   theme?: CreateThemeOptions;
+  /** Translates the texts the components bring, once for the whole app. */
+  labels?: Partial<Labels>;
 };
 
 /** Only the variables that differ from the stylesheet go inline. */
@@ -40,6 +43,7 @@ function overriddenVariables(theme: Theme): CSSProperties {
 export function ThemeProvider({
   mode = "light",
   theme: overrides,
+  labels,
   className,
   style,
   ...rest
@@ -50,14 +54,22 @@ export function ThemeProvider({
   );
   const variables = useMemo(() => overriddenVariables(theme), [theme]);
 
+  const inheritedLabels = useLabels();
+  const allLabels = useMemo(
+    () => ({ ...inheritedLabels, ...labels }),
+    [inheritedLabels, labels],
+  );
+
   return (
     <ThemeContext.Provider value={theme}>
-      <div
-        className={cx("mn-root", className)}
-        data-theme={theme.mode}
-        style={{ ...variables, ...style }}
-        {...rest}
-      />
+      <LabelsContext.Provider value={allLabels}>
+        <div
+          className={cx("mn-root", className)}
+          data-theme={theme.mode}
+          style={{ ...variables, ...style }}
+          {...rest}
+        />
+      </LabelsContext.Provider>
     </ThemeContext.Provider>
   );
 }

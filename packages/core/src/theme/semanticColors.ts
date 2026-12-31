@@ -49,6 +49,8 @@ export type SemanticColorTokens = {
   onDanger: string;
   /** Veil behind dialogs. */
   overlay: string;
+  /** Shade between a picture and the text on it. */
+  scrim: string;
 };
 
 export const lightColors: SemanticColorTokens = {
@@ -81,6 +83,7 @@ export const lightColors: SemanticColorTokens = {
   dangerFillHover: color.danger[700],
   onDanger: color.neutral[0],
   overlay: "rgba(16, 16, 20, 0.4)",
+  scrim: "rgba(255, 255, 255, 0.8)",
 };
 
 export const darkColors: SemanticColorTokens = {
@@ -113,6 +116,7 @@ export const darkColors: SemanticColorTokens = {
   dangerFillHover: color.danger[700],
   onDanger: color.neutral[0],
   overlay: "rgba(0, 0, 0, 0.6)",
+  scrim: "rgba(16, 16, 20, 0.8)",
 };
 
 export function semanticColorsForMode(mode: ThemeMode): SemanticColorTokens {

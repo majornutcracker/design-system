@@ -1,10 +1,13 @@
 import { useId, type ReactNode } from "react";
+import { useLabels } from "../../theme/labels";
 import { cx } from "../../utils/cx";
 import { Icon } from "../Icon/Icon";
 
 export type FieldProps = {
-  /** Always visible: a placeholder does not replace it. */
+  /** A placeholder does not replace it. */
   label: ReactNode;
+  /** Keeps the label for screen readers only. */
+  hideLabel?: boolean;
   help?: ReactNode;
   /** Says what is missing and how to fix it. Replaces `help`. */
   error?: ReactNode;
@@ -22,6 +25,8 @@ export type FieldControlProps = {
 type FieldShellProps = FieldProps & {
   id?: string;
   describedBy?: string;
+  /** Characters written and the most there should be. */
+  count?: { length: number; max: number };
   className?: string;
   children: (control: FieldControlProps) => ReactNode;
 };
@@ -30,35 +35,72 @@ type FieldShellProps = FieldProps & {
 export function FieldShell({
   id,
   label,
+  hideLabel = false,
   help,
   error,
-  optional = false,
-  optionalLabel = "(optional)",
+  optional,
+  optionalLabel,
   describedBy,
+  count,
   className,
   children,
 }: FieldShellProps) {
   const generatedId = useId();
   const controlId = id ?? generatedId;
   const messageId = `${controlId}-message`;
+  const countId = `${controlId}-count`;
   const hasMessage = Boolean(error || help);
 
   return (
     <div className={cx("mn-field", className)}>
-      <label className="mn-field__label" htmlFor={controlId}>
-        {label}
-        {optional && (
-          <span className="mn-field__optional"> {optionalLabel}</span>
+      <div className="mn-field__header">
+        <label
+          className={hideLabel ? "mn-sr-only" : "mn-field__label"}
+          htmlFor={controlId}
+        >
+          <FieldLabel {...{ label, optional, optionalLabel }} />
+        </label>
+        {count && (
+          <span
+            id={countId}
+            className={cx(
+              "mn-field__count",
+              count.length > count.max && "mn-field__count--over",
+            )}
+          >
+            {count.length} / {count.max}
+          </span>
         )}
-      </label>
+      </div>
       {children({
         id: controlId,
         "aria-describedby":
-          cx(describedBy, hasMessage && messageId) || undefined,
+          cx(describedBy, count && countId, hasMessage && messageId) ||
+          undefined,
         "aria-invalid": error ? true : undefined,
       })}
       <FieldMessage id={messageId} help={help} error={error} />
     </div>
+  );
+}
+
+export function FieldLabel({
+  label,
+  optional = false,
+  optionalLabel,
+}: Pick<FieldProps, "label" | "optional" | "optionalLabel">) {
+  const labels = useLabels();
+
+  return (
+    <>
+      {label}
+      {optional && (
+        <span className="mn-field__optional">
+          {" "}
+          {optionalLabel ?? labels.optional}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -68,7 +110,7 @@ export function FieldMessage({
   help,
   error,
 }: {
-  id: string;
+  id?: string;
   help?: ReactNode;
   error?: ReactNode;
 }) {
@@ -77,11 +119,23 @@ export function FieldMessage({
       {error ? (
         <span className="mn-field__error">
           <Icon name="alertCircle" size="sm" />
-          {error}
+          <span>{error}</span>
         </span>
       ) : (
         help && <span className="mn-field__help">{help}</span>
       )}
     </div>
   );
+}
+
+export type FieldErrorProps = {
+  /** For the `aria-describedby` of the control. */
+  id?: string;
+  /** Without it nothing shows. Keep the component mounted all the same. */
+  children?: ReactNode;
+};
+
+/** The error of a field, for a control that is not one of the package. */
+export function FieldError({ id, children }: FieldErrorProps) {
+  return <FieldMessage id={id} error={children} />;
 }
