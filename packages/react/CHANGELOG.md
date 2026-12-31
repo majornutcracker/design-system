@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
 ### Added
 
 - `Logo`: the official logos, for the current theme. It links to majornutcracker.com unless told otherwise.
@@ -31,6 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - Selected text is violet inside `ThemeProvider`.
 - Small buttons take 40 px of touch on touch screens.
 - `Tooltip` no longer shows after a click, only on hover and keyboard focus.
+- Built on `@majornutcracker/design-system-core` 0.4.0.
 
 ### Fixed
 
