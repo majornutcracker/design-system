@@ -185,6 +185,24 @@ Use `Switch` for what takes effect right away, and `Checkbox` for what is sent w
 
 ## Content
 
+### `Logo`
+
+Official logo, served by the CDN. It links to [majornutcracker.com](https://majornutcracker.com) and follows the theme.
+
+| Prop      | Type                                                  | Default                          | Description                                                      |
+| --------- | ----------------------------------------------------- | -------------------------------- | ---------------------------------------------------------------- |
+| `variant` | `"logotype" \| "isotype" \| "tagline" \| "poweredBy"` | `"logotype"`                     | `poweredBy` signs, in the footer, what we build for others       |
+| `tone`    | `"full" \| "mono"`                                    | `"full"`                         | `mono` is a single ink. `tagline` only has `full`                |
+| `mode`    | `ThemeMode`                                           | the theme                        | Scheme of the background, for a logo on an inverse card or photo |
+| `width`   | `number`                                              | 160, 32 (isotype), 208 (tagline) | In px, clear space included. At least 96, or 16 for the isotype  |
+| `label`   | `string`                                              | the name                         | Accessible name                                                  |
+| `href`    | `string`                                              | `brand.urls.website`             |                                                                  |
+| `as`      | `ElementType`                                         | `"a"`                            | Router link                                                      |
+
+```tsx
+<Logo variant="poweredBy" tone="mono" />
+```
+
 ### `Card`, `CardLink`
 
 `Card` takes `variant` (`"outline"` by default, `"quiet"` or `"inverse"`) and `as`. `CardLink` is one whole link: keep other links and buttons out of it.
@@ -229,14 +247,14 @@ Built on `<details>`. `AccordionItem` takes `title`, `defaultOpen` and `name`: i
 
 Site header. Below 768 px the links fold into a menu.
 
-| Prop             | Type        | Default        | Description                 |
-| ---------------- | ----------- | -------------- | --------------------------- |
-| `brand`          | `ReactNode` | required       | Logo, usually inside a link |
-| `children`       | `ReactNode` | required       | `NavLink` elements          |
-| `action`         | `ReactNode` | —              | The main action             |
-| `label`          | `string`    | `"Main"`       | Accessible name             |
-| `openMenuLabel`  | `string`    | `"Open menu"`  |                             |
-| `closeMenuLabel` | `string`    | `"Close menu"` |                             |
+| Prop             | Type        | Default        | Description        |
+| ---------------- | ----------- | -------------- | ------------------ |
+| `brand`          | `ReactNode` | required       | Usually a `Logo`   |
+| `children`       | `ReactNode` | required       | `NavLink` elements |
+| `action`         | `ReactNode` | —              | The main action    |
+| `label`          | `string`    | `"Main"`       | Accessible name    |
+| `openMenuLabel`  | `string`    | `"Open menu"`  |                    |
+| `closeMenuLabel` | `string`    | `"Close menu"` |                    |
 
 `NavLink` takes `current`, for the open page, and `as`.
 

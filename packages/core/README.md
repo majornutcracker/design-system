@@ -1,6 +1,6 @@
 # `@majornutcracker/design-system-core`
 
-Framework-agnostic design tokens and theme helpers. No React dependency.
+Framework-agnostic design tokens, theme helpers and brand data. No React dependency.
 
 ## Install
 

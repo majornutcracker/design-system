@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- `brand`: name, tagline, public addresses and emails of Majornutcracker.
+- `getLogo` and `logoSize`: address in the CDN, alternative text and size of every official logo.
+
 ## [0.3.0] - 2026-12-29
 
 The tokens are now the ones of the Majornutcracker brand: white, void and violet as the only accent. The names change with them, so this release breaks code that uses the previous ones.

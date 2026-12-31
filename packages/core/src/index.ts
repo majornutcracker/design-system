@@ -56,4 +56,14 @@ export {
   easingToCss,
   shadowToCss,
 } from "./css/cssVariables";
+export { brand, getLogo, logoSize } from "./brand";
+export type {
+  Brand,
+  LogoAsset,
+  LogoFormat,
+  LogoOptions,
+  LogoStyle,
+  LogoTone,
+  LogoVariant,
+} from "./brand";
 export { VERSION } from "./version";

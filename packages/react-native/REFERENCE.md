@@ -120,6 +120,22 @@ The whole row is the touch target.
 
 ## Content
 
+### `Logo`
+
+Official logo, served by the CDN. It opens [majornutcracker.com](https://majornutcracker.com) and follows the theme. Without connection it shows the name in text; the isotype leaves its space empty.
+
+| Prop      | Type                                                  | Default                          | Description                                                      |
+| --------- | ----------------------------------------------------- | -------------------------------- | ---------------------------------------------------------------- |
+| `variant` | `"logotype" \| "isotype" \| "tagline" \| "poweredBy"` | `"logotype"`                     | `poweredBy` signs, in the footer, what we build for others       |
+| `tone`    | `"full" \| "mono"`                                    | `"full"`                         | `mono` is a single ink. `tagline` only has `full`                |
+| `mode`    | `ThemeMode`                                           | the theme                        | Scheme of the background, for a logo on an inverse card or photo |
+| `width`   | `number`                                              | 160, 32 (isotype), 208 (tagline) | In pt, clear space included. At least 96, or 16 for the isotype  |
+| `label`   | `string`                                              | the name                         | Accessible name                                                  |
+| `href`    | `string`                                              | `brand.urls.website`             | Address it opens                                                 |
+| `onPress` | `() => void`                                          | —                                | Does this instead of opening `href`                              |
+
+### Other components
+
 - `Card`: `variant` (`"outline"` by default, `"quiet"` or `"inverse"`). With `onPress` the whole card is one button. Inside `inverse`, texts use `tone="inverse"`.
 - `Badge`: `tone` (`"neutral"` by default, `"accent"`, `"solid"`, `"success"`, `"warning"` or `"danger"`) and `icon`; `null` removes the one of the tone.
 - `Tag`: `children` as a string, `onRemove` and `removeLabel` (`"Remove <children>"`).

@@ -21,6 +21,7 @@ import {
   Link,
   List,
   ListItem,
+  Logo,
   NavBar,
   NavLink,
   Pagination,
@@ -114,7 +115,7 @@ const cases: Record<string, ReactElement> = {
   ),
   navigation: (
     <div>
-      <NavBar brand={<a href="#a">Majornutcracker</a>}>
+      <NavBar brand={<Logo variant="isotype" />}>
         <NavLink href="#a" current>
           Home
         </NavLink>

@@ -45,6 +45,8 @@ export type {
   CardProps,
   CardVariant,
 } from "./components/Card/Card";
+export { Logo } from "./components/Logo/Logo";
+export type { LogoProps } from "./components/Logo/Logo";
 export { Tag } from "./components/Tag/Tag";
 export type { TagProps } from "./components/Tag/Tag";
 

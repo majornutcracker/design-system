@@ -15,7 +15,8 @@ body {
 }
 
 .hero,
-.section {
+.section,
+.footer {
   max-width: var(--mn-container-page);
   margin: 0 auto;
   padding: 0 var(--mn-space-4);
@@ -45,6 +46,15 @@ body {
   border-top: 1px solid var(--mn-border);
 }
 
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mn-space-6);
+  padding-block: var(--mn-space-8) var(--mn-space-16);
+}
+
 .stack {
   display: flex;
   flex-direction: column;
@@ -72,7 +82,8 @@ body {
 
 @media (min-width: 768px) {
   .hero,
-  .section {
+  .section,
+  .footer {
     padding-inline: var(--mn-space-8);
   }
 

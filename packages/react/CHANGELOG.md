@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- `Logo`: the official logos, for the current theme. It links to majornutcracker.com unless told otherwise.
+
 ## [0.3.0] - 2026-12-29
 
 The first complete set of components, with the look of the Majornutcracker brand. Import `styles.css` once: the components no longer use inline styles.

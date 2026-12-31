@@ -12,7 +12,7 @@ import { IconButton } from "../Button/Button";
 import { Icon } from "../Icon/Icon";
 
 export type NavBarProps = ComponentPropsWithoutRef<"header"> & {
-  /** Logo, usually inside a link to the home page. */
+  /** Usually a `Logo`. */
   brand: ReactNode;
   /** `NavLink` elements. */
   children: ReactNode;
