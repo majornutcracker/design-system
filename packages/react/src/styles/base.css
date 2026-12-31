@@ -2,11 +2,56 @@
   box-sizing: border-box;
 }
 
+/* Wins over any `display` of the project. */
+:where([class^="mn-"], [class*=" mn-"])[hidden] {
+  display: none !important;
+}
+
+.mn-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Covers what it controls, so touch and screen readers find it in its place. */
+.mn-cover-input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* What `useFloating` places. It undoes the style of `popover`. */
+.mn-floating {
+  position: fixed;
+  z-index: var(--mn-z-menu);
+  inset: auto;
+  max-height: min(var(--mn-floating-room, 100dvh), 512px);
+  margin: 0;
+  border: 0;
+  overflow: auto;
+}
+
 .mn-root {
   background: var(--mn-bg);
   color: var(--mn-text);
   font: var(--mn-type-body);
   -webkit-font-smoothing: antialiased;
+}
+
+.mn-root ::selection {
+  background: var(--mn-accent-fill);
+  color: var(--mn-on-accent);
 }
 
 /* Shared focus ring. */
@@ -25,7 +70,13 @@
   .mn-page,
   .mn-menu__item,
   .mn-table-scroll,
-  .mn-accordion__summary
+  .mn-accordion__summary,
+  .mn-input__clear,
+  .mn-info-tip__button,
+  .mn-collapsible__toggle,
+  .mn-selectable__button,
+  .mn-dialog__body,
+  .mn-popover
 ):focus-visible {
   outline: var(--mn-focus-width) solid var(--mn-focus);
   outline-offset: var(--mn-focus-offset);

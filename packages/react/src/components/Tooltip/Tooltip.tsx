@@ -7,6 +7,7 @@ import {
   type ReactElement,
 } from "react";
 import { cx } from "../../utils/cx";
+import { useFloating } from "../../utils/floating/useFloating";
 
 type DescribedProps = {
   label?: unknown;
@@ -19,6 +20,8 @@ export type TooltipProps = {
   side?: "top" | "bottom";
   /** Milliseconds before it shows on hover. On focus there is no wait. */
   delay?: number;
+  /** For the box around the element. */
+  className?: string;
   /** One focusable element, usually an `IconButton`. */
   children: ReactElement<DescribedProps>;
 };
@@ -28,11 +31,23 @@ export function Tooltip({
   content,
   side = "top",
   delay = 400,
+  className,
   children,
 }: TooltipProps) {
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const rootRef = useRef<HTMLSpanElement>(null);
+  const tooltipRef = useRef<HTMLSpanElement>(null);
   const id = useId();
+
+  useFloating({
+    open,
+    anchorRef: rootRef,
+    floatingRef: tooltipRef,
+    side,
+    align: "center",
+    gap: 8,
+  });
 
   const show = (wait: number) => {
     clearTimeout(timer.current);
@@ -64,10 +79,16 @@ export function Tooltip({
 
   return (
     <span
-      className="mn-tooltip-root"
+      ref={rootRef}
+      className={cx("mn-tooltip-root", className)}
       onMouseEnter={() => show(delay)}
       onMouseLeave={hide}
-      onFocus={() => show(0)}
+      onFocus={(event) => {
+        // Not after a click: the person already knows what it does.
+        if (event.target.matches(":focus-visible")) {
+          show(0);
+        }
+      }}
       onBlur={hide}
     >
       {cloneElement(children, {
@@ -78,7 +99,8 @@ export function Tooltip({
         <span
           id={id}
           role="tooltip"
-          className={cx("mn-tooltip", `mn-tooltip--${side}`)}
+          ref={tooltipRef}
+          className="mn-floating mn-tooltip"
         >
           {content}
         </span>

@@ -28,6 +28,22 @@ function Example({
   );
 }
 
+it("stays open without a way out when it is not dismissible", async () => {
+  render(
+    <Dialog open dismissible={false} title="Choose a version">
+      Someone else changed this page.
+    </Dialog>,
+  );
+
+  expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  await userEvent.click(dialog()!);
+  fireEvent(dialog()!, new Event("cancel", { cancelable: true }));
+  // The browser can still close it, for example with a second Escape.
+  await act(async () => (dialog() as HTMLDialogElement).close());
+
+  expect(dialog()).toHaveAttribute("open");
+});
+
 const dialog = () => screen.queryByRole("dialog");
 
 it("opens with its title as name", () => {

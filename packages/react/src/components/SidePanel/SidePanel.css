@@ -1,0 +1,76 @@
+.mn-side-panel {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 100%;
+  max-height: var(--mn-side-panel-height, 55dvh);
+  padding-top: var(--mn-space-4);
+  border-top: var(--mn-border-width) solid var(--mn-border);
+  border-radius: var(--mn-radius-xl) var(--mn-radius-xl) 0 0;
+  background: var(--mn-surface-raised);
+  color: var(--mn-text);
+  font: var(--mn-type-body-sm);
+  box-shadow: var(--mn-shadow-lg);
+}
+
+/* Handle of the sheet. */
+.mn-side-panel::before {
+  position: absolute;
+  top: var(--mn-space-2);
+  left: 50%;
+  width: 40px;
+  height: 4px;
+  border-radius: var(--mn-radius-full);
+  background: var(--mn-border);
+  transform: translateX(-50%);
+  content: "";
+}
+
+.mn-side-panel__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--mn-space-4);
+  padding: var(--mn-space-2) var(--mn-space-4) 0;
+}
+
+.mn-side-panel__title {
+  min-width: 0;
+  margin: 0;
+  font: var(--mn-type-heading-sm);
+}
+
+.mn-side-panel__close {
+  margin-left: auto;
+}
+
+.mn-side-panel__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--mn-space-4);
+  overflow: hidden auto;
+}
+
+.mn-side-panel__footer {
+  flex: none;
+  padding: var(--mn-space-3) var(--mn-space-4);
+  border-top: var(--mn-border-width) solid var(--mn-border);
+}
+
+/* Media queries cannot read variables: 1024 px is the `lg` breakpoint. */
+@media (min-width: 1024px) {
+  .mn-side-panel {
+    width: var(--mn-side-panel-width, 320px);
+    max-height: none;
+    padding-top: var(--mn-space-2);
+    border-top: 0;
+    border-left: var(--mn-border-width) solid var(--mn-border);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .mn-side-panel::before {
+    content: none;
+  }
+}

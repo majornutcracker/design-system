@@ -9,6 +9,8 @@ export type AvatarProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
   size?: "sm" | "md" | "lg";
   /** Violet version, for teams and brands. */
   soft?: boolean;
+  /** Hides it from screen readers when the name is already next to it. */
+  decorative?: boolean;
 };
 
 export function Avatar({
@@ -16,6 +18,7 @@ export function Avatar({
   src,
   size = "md",
   soft = false,
+  decorative = false,
   className,
   ...rest
 }: AvatarProps) {
@@ -24,8 +27,9 @@ export function Avatar({
 
   return (
     <span
-      role="img"
-      aria-label={name}
+      {...(decorative
+        ? { "aria-hidden": true }
+        : { role: "img", "aria-label": name })}
       className={cx(
         "mn-avatar",
         size !== "md" && `mn-avatar--${size}`,

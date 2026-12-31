@@ -1,4 +1,5 @@
 import {
+  Children,
   forwardRef,
   type ComponentPropsWithoutRef,
   type ElementType,
@@ -11,7 +12,15 @@ import { IconSlot } from "../Icon/Icon";
 import { Spinner } from "../Spinner/Spinner";
 
 export type ButtonVariant =
-  "primary" | "accent" | "secondary" | "ghost" | "danger";
+  | "primary"
+  | "accent"
+  | "secondary"
+  | "ghost"
+  | "danger"
+  /** Deletes something, but it is not the main action. */
+  | "dangerOutline"
+  /** Adds one more to a list. */
+  | "dashed";
 export type ButtonSize = ControlSize;
 
 type ButtonStyleProps = {
@@ -21,22 +30,48 @@ type ButtonStyleProps = {
   block?: boolean;
 };
 
+type ButtonLayoutProps = {
+  /** Lets a long text take several lines. By default it is cut with "…". */
+  wrap?: boolean;
+  /** Lines up the text of a `ghost` button with what is above or below. */
+  flush?: "start" | "end";
+};
+
 type ButtonContentProps = {
   startIcon?: ReactNode;
   endIcon?: ReactNode;
 };
 
 function buttonClass(
-  { variant = "primary", size = "md", block = false }: ButtonStyleProps,
+  {
+    variant = "primary",
+    size = "md",
+    block = false,
+    wrap = false,
+    flush,
+  }: ButtonStyleProps & ButtonLayoutProps,
   ...extra: Array<string | false | undefined>
 ): string {
   return cx(
     "mn-btn",
-    `mn-btn--${variant}`,
+    variant === "dangerOutline"
+      ? "mn-btn--danger-outline"
+      : `mn-btn--${variant}`,
     size !== "md" && `mn-btn--${size}`,
     block && "mn-btn--block",
+    wrap && "mn-btn--wrap",
+    flush && `mn-btn--flush-${flush}`,
     ...extra,
   );
+}
+
+/** Only an element of its own can cut the text with "…". */
+function ButtonLabel({ children }: { children: ReactNode }) {
+  const isText = Children.toArray(children).every(
+    (child) => typeof child === "string" || typeof child === "number",
+  );
+
+  return isText ? <span className="mn-btn__label">{children}</span> : children;
 }
 
 type LoadingProps = {
@@ -65,6 +100,7 @@ function loadingAttributes(
 
 export type ButtonProps = ComponentPropsWithoutRef<"button"> &
   ButtonStyleProps &
+  ButtonLayoutProps &
   ButtonContentProps &
   LoadingProps;
 
@@ -75,6 +111,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       variant,
       size,
       block,
+      wrap,
+      flush,
       startIcon,
       endIcon,
       loading = false,
@@ -90,7 +128,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         type={type}
-        className={buttonClass({ variant, size, block }, className)}
+        className={buttonClass(
+          { variant, size, block, wrap, flush },
+          className,
+        )}
         {...rest}
         {...loadingAttributes(loading, onClick)}
       >
@@ -99,7 +140,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ) : (
           startIcon && <IconSlot>{startIcon}</IconSlot>
         )}
-        {children}
+        <ButtonLabel>{children}</ButtonLabel>
         {endIcon && !loading && <IconSlot>{endIcon}</IconSlot>}
       </button>
     );
@@ -108,6 +149,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
 export type ButtonLinkProps = ComponentPropsWithoutRef<"a"> &
   ButtonStyleProps &
+  ButtonLayoutProps &
   ButtonContentProps & {
     /** Router link, such as the one of Next.js. */
     as?: ElementType;
@@ -121,6 +163,8 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
       variant,
       size,
       block,
+      wrap,
+      flush,
       startIcon,
       endIcon,
       className,
@@ -132,11 +176,14 @@ export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
     return (
       <Component
         ref={ref}
-        className={buttonClass({ variant, size, block }, className)}
+        className={buttonClass(
+          { variant, size, block, wrap, flush },
+          className,
+        )}
         {...rest}
       >
         {startIcon && <IconSlot>{startIcon}</IconSlot>}
-        {children}
+        <ButtonLabel>{children}</ButtonLabel>
         {endIcon && <IconSlot>{endIcon}</IconSlot>}
       </Component>
     );
@@ -153,6 +200,8 @@ export type IconButtonProps = Omit<
     label: string;
     /** The icon. */
     children: ReactNode;
+    /** For a button that turns something on and off. */
+    pressed?: boolean;
   };
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
@@ -162,6 +211,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       variant = "ghost",
       size,
       loading = false,
+      pressed,
       type = "button",
       className,
       onClick,
@@ -174,8 +224,14 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       <button
         ref={ref}
         type={type}
+        aria-pressed={pressed}
         aria-label={label}
-        className={buttonClass({ variant, size }, "mn-btn--icon", className)}
+        className={buttonClass(
+          { variant, size },
+          "mn-btn--icon",
+          pressed && "mn-btn--pressed",
+          className,
+        )}
         {...rest}
         {...loadingAttributes(loading, onClick)}
       >

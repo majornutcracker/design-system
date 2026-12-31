@@ -40,7 +40,7 @@ export function Badge({
       {icon === undefined
         ? defaultIcon && <Icon name={defaultIcon} size="sm" />
         : icon && <IconSlot size="sm">{icon}</IconSlot>}
-      {children}
+      <span className="mn-badge__label">{children}</span>
     </span>
   );
 }

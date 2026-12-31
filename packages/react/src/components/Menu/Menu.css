@@ -4,23 +4,12 @@
 }
 
 .mn-menu {
-  position: absolute;
-  z-index: var(--mn-z-menu);
-  top: calc(100% + var(--mn-space-1));
-  left: 0;
-  display: flex;
-  flex-direction: column;
   width: 224px;
   padding: var(--mn-space-1);
   border: var(--mn-border-width) solid var(--mn-border);
   border-radius: var(--mn-radius-lg);
   background: var(--mn-surface-raised);
   box-shadow: var(--mn-shadow-md);
-}
-
-.mn-menu--end {
-  right: 0;
-  left: auto;
 }
 
 .mn-menu__item {
@@ -37,7 +26,13 @@
   color: var(--mn-text);
   font: var(--mn-type-body-sm);
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
+}
+
+.mn-menu__label {
+  flex: 1;
+  min-width: 0;
 }
 
 .mn-menu__item:hover,

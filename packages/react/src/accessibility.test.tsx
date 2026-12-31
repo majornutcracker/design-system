@@ -15,20 +15,32 @@ import {
   Card,
   CardLink,
   Checkbox,
+  CollapsibleItem,
+  CollapsibleList,
   Dialog,
   EmptyState,
+  FileButton,
   IconButton,
+  InfoTip,
   Link,
   List,
   ListItem,
   Logo,
   NavBar,
   NavLink,
+  OptionTile,
+  OptionTileGroup,
+  OptionTileSection,
   Pagination,
   Progress,
   Radio,
   RadioGroup,
+  Segment,
+  SegmentedControl,
   Select,
+  SelectableItem,
+  SelectableList,
+  SidePanel,
   Skeleton,
   Spinner,
   Switch,
@@ -63,6 +75,7 @@ const cases: Record<string, ReactElement> = {
       <IconButton label="Search">
         <svg />
       </IconButton>
+      <FileButton onFiles={() => {}}>Add image</FileButton>
     </div>
   ),
   fields: (
@@ -72,6 +85,15 @@ const cases: Record<string, ReactElement> = {
       <TextArea label="Message" optional />
       <Select label="Type">
         <option>Website</option>
+      </Select>
+      <TextField
+        label="Title"
+        maxCount={60}
+        onClear={() => {}}
+        defaultValue="A"
+      />
+      <Select label="Language" hideLabel variant="ghost">
+        <option>English</option>
       </Select>
     </form>
   ),
@@ -84,6 +106,19 @@ const cases: Record<string, ReactElement> = {
         <Radio value="month" label="Monthly" help="Cancel anytime." />
         <Radio value="year" label="Yearly" />
       </RadioGroup>
+      <RadioGroup label="Delivery" variant="card" hideLabel>
+        <Radio value="home" label="At home" help="In two days." />
+      </RadioGroup>
+      <SegmentedControl label="View" defaultValue="list" info="Only for you.">
+        <Segment value="list" label="List" icon={<svg />} hideLabel />
+        <Segment value="grid" label="Grid" mark="New" />
+      </SegmentedControl>
+      <OptionTileGroup label="Icon" defaultValue="star">
+        <OptionTileSection label="Basic">
+          <OptionTile value="star" label="Star" icon={<svg />} />
+          <OptionTile value="heart" label="Heart" icon={<svg />} hideLabel />
+        </OptionTileSection>
+      </OptionTileGroup>
     </form>
   ),
   "small pieces": (
@@ -107,6 +142,7 @@ const cases: Record<string, ReactElement> = {
       <Spinner />
       <Progress label="Uploading" value={64} />
       <Progress label="Uploading" value={64} hideLabel />
+      <Progress label="Publishing" />
       <Skeleton />
       <EmptyState title="No projects yet" action={<Button>New</Button>}>
         Create the first one.
@@ -133,6 +169,13 @@ const cases: Record<string, ReactElement> = {
         <TabPanel value="a">A</TabPanel>
         <TabPanel value="b">B</TabPanel>
       </Tabs>
+      <SidePanel
+        label="Filters"
+        onClose={() => {}}
+        footer={<Button>Show 3 projects</Button>}
+      >
+        <InfoTip about="Archived">Hidden from the list.</InfoTip>
+      </SidePanel>
     </div>
   ),
   data: (
@@ -159,6 +202,26 @@ const cases: Record<string, ReactElement> = {
           By understanding the problem.
         </AccordionItem>
       </Accordion>
+      <CollapsibleList>
+        <CollapsibleItem
+          title="Email"
+          summary="Once a day"
+          defaultOpen
+          actions={
+            <IconButton size="sm" label="Remove Email">
+              <svg />
+            </IconButton>
+          }
+        >
+          <TextField label="Address" />
+        </CollapsibleItem>
+      </CollapsibleList>
+      <SelectableList>
+        <SelectableItem title="Brand" description="12 files" current />
+        <SelectableItem title="Documentation" expanded>
+          8 files
+        </SelectableItem>
+      </SelectableList>
     </div>
   ),
   dialog: (

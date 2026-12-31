@@ -6,6 +6,8 @@ export type EmptyStateProps = Omit<ComponentPropsWithoutRef<"div">, "title"> & {
   title: ReactNode;
   /** Heading level that fits the page. */
   titleAs?: ElementType;
+  /** `sm` for a narrow column. */
+  size?: "sm" | "md";
   icon?: ReactNode;
   /** The next step. */
   action?: ReactNode;
@@ -15,6 +17,7 @@ export type EmptyStateProps = Omit<ComponentPropsWithoutRef<"div">, "title"> & {
 export function EmptyState({
   title,
   titleAs: Title = "h2",
+  size = "md",
   icon,
   action,
   className,
@@ -22,7 +25,10 @@ export function EmptyState({
   ...rest
 }: EmptyStateProps) {
   return (
-    <div className={cx("mn-empty", className)} {...rest}>
+    <div
+      className={cx("mn-empty", size === "sm" && "mn-empty--sm", className)}
+      {...rest}
+    >
       {icon && (
         <IconSlot size="lg" className="mn-empty__icon">
           {icon}

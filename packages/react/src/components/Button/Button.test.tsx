@@ -52,3 +52,13 @@ it("names an icon button with its label", () => {
 
   expect(screen.getByRole("button", { name: "Search" })).toBeInTheDocument();
 });
+
+it("says whether an icon button is on", () => {
+  render(
+    <IconButton label="Guides" pressed>
+      <svg />
+    </IconButton>,
+  );
+
+  expect(screen.getByRole("button")).toHaveAttribute("aria-pressed", "true");
+});

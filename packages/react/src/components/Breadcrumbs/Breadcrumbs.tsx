@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ElementType, ReactNode } from "react";
+import { useLabels } from "../../theme/labels";
 import { cx } from "../../utils/cx";
 import { Icon } from "../Icon/Icon";
 
@@ -11,13 +12,19 @@ export type BreadcrumbsProps = ComponentPropsWithoutRef<"nav"> & {
 
 /** Worth it from three levels on. */
 export function Breadcrumbs({
-  label = "Breadcrumbs",
+  label,
   className,
   children,
   ...rest
 }: BreadcrumbsProps) {
+  const labels = useLabels();
+
   return (
-    <nav aria-label={label} className={className} {...rest}>
+    <nav
+      aria-label={label ?? labels.breadcrumbs}
+      className={className}
+      {...rest}
+    >
       <ol className="mn-breadcrumbs" role="list">
         {children}
       </ol>

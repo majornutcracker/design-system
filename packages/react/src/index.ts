@@ -1,5 +1,7 @@
 export { ThemeProvider, useTheme } from "./theme/ThemeProvider";
 export type { ThemeProviderProps } from "./theme/ThemeProvider";
+export { defaultLabels } from "./theme/labels";
+export type { Labels } from "./theme/labels";
 
 export { Text } from "./components/Text/Text";
 export type { TextProps, TextTone } from "./components/Text/Text";
@@ -21,7 +23,31 @@ export type {
   TextAreaProps,
   TextFieldProps,
 } from "./components/Field/TextField";
-export type { FieldProps } from "./components/Field/FieldShell";
+export { FieldError } from "./components/Field/FieldShell";
+export type {
+  FieldErrorProps,
+  FieldProps,
+} from "./components/Field/FieldShell";
+export { FileButton } from "./components/FileButton/FileButton";
+export type { FileButtonProps } from "./components/FileButton/FileButton";
+export {
+  OptionTile,
+  OptionTileGroup,
+  OptionTileSection,
+} from "./components/OptionTile/OptionTile";
+export type {
+  OptionTileGroupProps,
+  OptionTileProps,
+  OptionTileSectionProps,
+} from "./components/OptionTile/OptionTile";
+export {
+  Segment,
+  SegmentedControl,
+} from "./components/SegmentedControl/SegmentedControl";
+export type {
+  SegmentedControlProps,
+  SegmentProps,
+} from "./components/SegmentedControl/SegmentedControl";
 export {
   Checkbox,
   Radio,
@@ -30,6 +56,8 @@ export {
 } from "./components/Choice/Choice";
 export type {
   CheckboxProps,
+  ChoiceSize,
+  ChoiceVariant,
   RadioGroupProps,
   RadioProps,
   SwitchProps,
@@ -59,6 +87,8 @@ export { NavBar, NavLink } from "./components/NavBar/NavBar";
 export type { NavBarProps, NavLinkProps } from "./components/NavBar/NavBar";
 export { Pagination } from "./components/Pagination/Pagination";
 export type { PaginationProps } from "./components/Pagination/Pagination";
+export { SidePanel } from "./components/SidePanel/SidePanel";
+export type { SidePanelProps } from "./components/SidePanel/SidePanel";
 export { Tab, TabList, TabPanel, Tabs } from "./components/Tabs/Tabs";
 export type {
   TabListProps,
@@ -71,8 +101,12 @@ export { Alert } from "./components/Alert/Alert";
 export type { AlertProps, AlertTone } from "./components/Alert/Alert";
 export { Dialog } from "./components/Dialog/Dialog";
 export type { DialogProps } from "./components/Dialog/Dialog";
+export { InfoTip } from "./components/InfoTip/InfoTip";
+export type { InfoTipProps } from "./components/InfoTip/InfoTip";
 export { Menu, MenuItem, MenuSeparator } from "./components/Menu/Menu";
 export type { MenuItemProps, MenuProps } from "./components/Menu/Menu";
+export { Popover } from "./components/Popover/Popover";
+export type { PopoverProps } from "./components/Popover/Popover";
 export { ToastProvider, useToast } from "./components/Toast/Toast";
 export type { ToastApi, ToastOptions } from "./components/Toast/Toast";
 export { Tooltip } from "./components/Tooltip/Tooltip";
@@ -83,6 +117,22 @@ export type {
   AccordionItemProps,
   AccordionProps,
 } from "./components/Accordion/Accordion";
+export {
+  CollapsibleItem,
+  CollapsibleList,
+} from "./components/CollapsibleList/CollapsibleList";
+export type {
+  CollapsibleItemProps,
+  CollapsibleListProps,
+} from "./components/CollapsibleList/CollapsibleList";
+export {
+  SelectableItem,
+  SelectableList,
+} from "./components/SelectableList/SelectableList";
+export type {
+  SelectableItemProps,
+  SelectableListProps,
+} from "./components/SelectableList/SelectableList";
 export { List, ListItem } from "./components/List/List";
 export type { ListItemProps, ListProps } from "./components/List/List";
 export { Table, TableCell, TableHeaderCell } from "./components/Table/Table";

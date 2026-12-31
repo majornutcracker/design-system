@@ -1,0 +1,134 @@
+.mn-collapsible-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mn-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mn-collapsible {
+  min-width: 0;
+  border: var(--mn-border-width) solid var(--mn-border);
+  border-radius: var(--mn-radius-md);
+  background: var(--mn-bg);
+  color: var(--mn-text);
+  font: var(--mn-type-body-sm);
+}
+
+.mn-collapsible--open {
+  border-color: var(--mn-border-control);
+}
+
+.mn-collapsible--error {
+  border-color: var(--mn-danger);
+}
+
+.mn-collapsible__row {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-space-1);
+  padding: var(--mn-space-1);
+}
+
+.mn-collapsible__toggle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--mn-space-2);
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: var(--mn-space-1);
+  border: 0;
+  border-radius: var(--mn-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mn-collapsible__toggle > .mn-icon {
+  color: var(--mn-text-tertiary);
+  transition: transform var(--mn-duration-fast) var(--mn-ease-standard);
+}
+
+.mn-collapsible--open
+  > .mn-collapsible__row
+  .mn-collapsible__toggle
+  > .mn-icon {
+  transform: rotate(90deg);
+}
+
+.mn-collapsible__media {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 32px;
+  border-radius: var(--mn-radius-sm);
+  overflow: hidden;
+}
+
+.mn-collapsible__media > img {
+  width: auto;
+  height: 100%;
+}
+
+.mn-collapsible__media > svg {
+  width: var(--mn-icon-md);
+  height: var(--mn-icon-md);
+}
+
+.mn-collapsible__text {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.mn-collapsible__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-space-2);
+}
+
+.mn-collapsible__heading > .mn-badge {
+  flex: none;
+}
+
+.mn-collapsible__title,
+.mn-collapsible__summary {
+  display: block;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.mn-collapsible__title {
+  font-weight: 500;
+}
+
+.mn-collapsible__summary {
+  color: var(--mn-text-tertiary);
+  font: var(--mn-type-caption);
+}
+
+.mn-collapsible--error > .mn-collapsible__row .mn-collapsible__summary {
+  color: var(--mn-danger);
+}
+
+.mn-collapsible__actions {
+  display: flex;
+  flex: none;
+}
+
+.mn-collapsible__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mn-space-4);
+  padding: var(--mn-space-3);
+  border-top: var(--mn-border-width) solid var(--mn-border);
+}

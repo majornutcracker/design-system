@@ -1,0 +1,24 @@
+.mn-popover-root {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.mn-popover {
+  width: var(--mn-floating-width, 320px);
+  max-width: calc(100vw - 24px);
+  padding: var(--mn-space-3);
+  border: var(--mn-border-width) solid var(--mn-border);
+  border-radius: var(--mn-radius-lg);
+  background: var(--mn-surface-raised);
+  color: var(--mn-text);
+  font: var(--mn-type-body-sm);
+  text-align: left;
+  box-shadow: var(--mn-shadow-md);
+}
+
+/* From side to side: a box hanging from its button has no room. */
+@media (max-width: 639px) {
+  .mn-popover {
+    width: calc(100vw - 24px);
+  }
+}

@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { useLabels } from "../../theme/labels";
 import { cx } from "../../utils/cx";
 
 export type SpinnerProps = Omit<
@@ -14,17 +15,19 @@ export type SpinnerProps = Omit<
 
 export function Spinner({
   size = "sm",
-  label = "Loading",
+  label,
   decorative = false,
   className,
   ...rest
 }: SpinnerProps) {
+  const labels = useLabels();
+
   return (
     <span
       className={cx("mn-spinner", size === "lg" && "mn-spinner--lg", className)}
       {...(decorative
         ? { "aria-hidden": true }
-        : { role: "img", "aria-label": label })}
+        : { role: "img", "aria-label": label ?? labels.loading })}
       {...rest}
     />
   );

@@ -23,6 +23,22 @@
   flex: none;
 }
 
+/* Its height does not grow: the text is 20 px and the button 32. */
+.mn-alert > .mn-alert__close {
+  margin: -6px -6px -6px 0;
+}
+
+.mn-alert--banner {
+  align-items: center;
+  padding: var(--mn-space-2) var(--mn-space-4);
+  border-bottom: var(--mn-border-width) solid var(--mn-border);
+  border-radius: 0;
+}
+
+.mn-alert--banner > .mn-alert__close {
+  margin-block: 0;
+}
+
 /* The status color goes only in the icon. */
 .mn-alert--success > .mn-icon {
   color: var(--mn-success);

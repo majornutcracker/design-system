@@ -8,12 +8,15 @@ import {
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type ElementType,
   type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
   type ReactNode,
 } from "react";
 import { cx } from "../../utils/cx";
+import { useFloating } from "../../utils/floating/useFloating";
+import { useOutsidePress } from "../../utils/useOutsidePress";
 import { moveFocus } from "../../utils/rovingFocus";
 import { IconSlot } from "../Icon/Icon";
 
@@ -66,6 +69,8 @@ export function Menu({
       ?.focus();
   }, []);
 
+  useFloating({ open, anchorRef: rootRef, floatingRef: menuRef, align });
+
   useEffect(() => {
     if (openAt) {
       items()
@@ -74,19 +79,11 @@ export function Menu({
     }
   }, [openAt]);
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-    const closeFromOutside = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setOpenAt(null);
-      }
-    };
-    document.addEventListener("pointerdown", closeFromOutside);
-
-    return () => document.removeEventListener("pointerdown", closeFromOutside);
-  }, [open]);
+  useOutsidePress(
+    open,
+    rootRef,
+    useCallback(() => setOpenAt(null), []),
+  );
 
   const handleMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") {
@@ -98,6 +95,12 @@ export function Menu({
     }
     if (event.key === "Tab") {
       setOpenAt(null);
+      return;
+    }
+    if (event.key === " " && event.target instanceof HTMLAnchorElement) {
+      // Space does nothing on a link, but it does on an item of a menu.
+      event.preventDefault();
+      event.target.click();
       return;
     }
 
@@ -138,7 +141,7 @@ export function Menu({
             id={menuId}
             role="menu"
             aria-label={label}
-            className={cx("mn-menu", align === "end" && "mn-menu--end")}
+            className="mn-floating mn-menu"
             onKeyDown={handleMenuKeyDown}
           >
             {children}
@@ -167,6 +170,14 @@ export type MenuItemProps = Omit<
 > & {
   onSelect?: () => void;
   icon?: ReactNode;
+  /** For example, the one of a link that opens another tab. */
+  endIcon?: ReactNode;
+  /** With an address, the item is a link. */
+  href?: string;
+  target?: string;
+  rel?: string;
+  /** Router link, such as the one of Next.js. Used with `href`. */
+  as?: ElementType;
   /** `danger` for what deletes something. Ask for confirmation afterwards. */
   tone?: "default" | "danger";
 };
@@ -174,6 +185,9 @@ export type MenuItemProps = Omit<
 export function MenuItem({
   onSelect,
   icon,
+  endIcon,
+  href,
+  as: LinkComponent = "a",
   tone = "default",
   className,
   children,
@@ -181,9 +195,11 @@ export function MenuItem({
 }: MenuItemProps) {
   const close = useContext(MenuContext);
 
+  const Component: ElementType = href === undefined ? "button" : LinkComponent;
+
   return (
-    <button
-      type="button"
+    <Component
+      {...(href === undefined ? { type: "button" } : { href })}
       role="menuitem"
       tabIndex={-1}
       className={cx(
@@ -199,8 +215,9 @@ export function MenuItem({
       {...rest}
     >
       {icon && <IconSlot>{icon}</IconSlot>}
-      {children}
-    </button>
+      <span className="mn-menu__label">{children}</span>
+      {endIcon && <IconSlot size="sm">{endIcon}</IconSlot>}
+    </Component>
   );
 }
 

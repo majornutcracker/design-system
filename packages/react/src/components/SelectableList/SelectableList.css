@@ -1,0 +1,106 @@
+.mn-selectable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mn-selectable {
+  min-width: 0;
+  border: var(--mn-border-width) solid transparent;
+  border-radius: var(--mn-radius-md);
+  color: var(--mn-text);
+  font: var(--mn-type-body-sm);
+}
+
+.mn-selectable--expanded {
+  border-color: var(--mn-border);
+}
+
+.mn-selectable__button {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-space-2);
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: var(--mn-space-2) var(--mn-space-3);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mn-selectable__button:hover {
+  background: var(--mn-surface-hover);
+}
+
+.mn-selectable--current > .mn-selectable__button {
+  background: var(--mn-accent-subtle);
+}
+
+.mn-selectable__button:disabled {
+  background: transparent;
+  color: var(--mn-text-disabled);
+  cursor: not-allowed;
+}
+
+.mn-selectable__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mn-selectable__title,
+.mn-selectable__description {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.mn-selectable__title {
+  font-weight: 500;
+}
+
+.mn-selectable__description {
+  color: var(--mn-text-secondary);
+}
+
+.mn-selectable__error {
+  display: flex;
+  align-items: center;
+  gap: var(--mn-space-1);
+  color: var(--mn-danger);
+}
+
+.mn-selectable__button:disabled
+  :is(.mn-selectable__description, .mn-selectable__error) {
+  color: inherit;
+}
+
+.mn-selectable__button > .mn-badge {
+  flex: none;
+}
+
+.mn-selectable__arrow {
+  color: var(--mn-text-tertiary);
+  transition: transform var(--mn-duration-fast) var(--mn-ease-standard);
+}
+
+.mn-selectable--expanded .mn-selectable__arrow {
+  transform: rotate(180deg);
+}
+
+.mn-selectable__content {
+  padding: var(--mn-space-2) var(--mn-space-3) var(--mn-space-3);
+}
+
+/* The violet background is gone there. */
+@media (forced-colors: active) {
+  .mn-selectable--current {
+    border-color: Highlight;
+  }
+}

@@ -1,0 +1,118 @@
+.mn-segmented {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+}
+
+.mn-segmented--block {
+  display: flex;
+  align-items: stretch;
+}
+
+.mn-segmented__header {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 24px;
+  margin-bottom: var(--mn-space-1);
+}
+
+.mn-segmented__label {
+  color: var(--mn-text);
+  font: var(--mn-type-label);
+}
+
+.mn-segmented__track {
+  display: flex;
+  gap: 2px;
+  max-width: 100%;
+  height: var(--mn-control-md);
+  padding: 2px;
+  border-radius: var(--mn-radius-md);
+  background: var(--mn-surface-hover);
+}
+
+.mn-segmented--sm .mn-segmented__track {
+  height: var(--mn-control-sm);
+}
+
+.mn-segment {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.mn-segmented--block .mn-segment,
+.mn-segmented--block .mn-segment-tip {
+  flex: 1 1 0;
+}
+
+.mn-segment__face {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  padding: 0 var(--mn-space-3);
+  border: var(--mn-border-width) solid transparent;
+  border-radius: calc(var(--mn-radius-md) - 2px);
+  color: var(--mn-text-secondary);
+  font: var(--mn-type-label);
+  white-space: nowrap;
+}
+
+.mn-segmented--sm .mn-segment__face {
+  min-width: 28px;
+  padding: 0 var(--mn-space-2);
+}
+
+.mn-segment__label {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.mn-segment__mark {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--mn-radius-full);
+  background: var(--mn-accent);
+}
+
+.mn-segment:hover > .mn-segment__face {
+  color: var(--mn-text);
+}
+
+/* The border says which one is chosen where white on gray is too faint. */
+.mn-segment > :checked + .mn-segment__face {
+  border-color: var(--mn-border-control);
+  background: var(--mn-bg);
+  color: var(--mn-text);
+}
+
+.mn-segment > :focus-visible + .mn-segment__face {
+  outline: var(--mn-focus-width) solid var(--mn-focus);
+  outline-offset: var(--mn-focus-offset);
+}
+
+.mn-segment > :disabled {
+  cursor: not-allowed;
+}
+
+.mn-segment > :disabled + .mn-segment__face {
+  color: var(--mn-text-disabled);
+}
+
+.mn-segment > :checked:disabled + .mn-segment__face {
+  border-color: var(--mn-border);
+}
+
+@media (forced-colors: active) {
+  .mn-segment > :checked + .mn-segment__face {
+    border-color: Highlight;
+  }
+}
