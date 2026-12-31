@@ -117,6 +117,15 @@ Runtime versions are pinned at the workspace root via `resolutions` (and apps/ex
 
 Bump those only when upgrading that Expo / React Native line; that is separate from package SemVer above.
 
+### Security overrides
+
+Two more `resolutions` force a patched major where the package that asks for it still pins a vulnerable one. They only affect this repo, not who installs our packages. Remove each one when its parent catches up:
+
+| Override                      | Remove when                                                                 |
+| ----------------------------- | --------------------------------------------------------------------------- |
+| `react-native-svg/css-select` | `react-native-svg` asks for `css-select` 7 (patched `css-what`, `domutils`) |
+| `@expo/fingerprint/minimatch` | `@expo/fingerprint` asks for `minimatch` 11                                 |
+
 ## Bump checklist
 
 Every file that carries a package's version, to go through on each release PR. Work out first which packages the release touches: a **`core` release** touches all three (the adapters reset to `core`'s version), an **adapter patch** touches only that adapter.
